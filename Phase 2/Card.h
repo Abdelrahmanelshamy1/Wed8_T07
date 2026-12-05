@@ -15,6 +15,9 @@ protected:
 
 	string cardCode; // A string representing the card code
 
+	int cardID;
+	static int nextID;
+
 public:
 	Card(const CellPosition & pos);   // A Constructor for card that takes the cell position of it
 
@@ -23,6 +26,10 @@ public:
 	void SetCardCode(string ccode);   // The setter of card number
 
 	string GetCardCode();             // The getter of card number
+
+	int GetCardID() const;
+
+	void SetCardID(int id);
 
 	void Draw(Output* pOutput, bool highlighted) const;  // Draws a cell containing the "cardCode" in cell "position" with the correct color
 	                                                  // It is not a virtual function, because same implementation for any Card Type
@@ -44,9 +51,9 @@ public:
 
 	///TODO: Decide the parameters that you should pass to each function ====	
 	
-	//virtual void Save(ofstream &OutFile) = 0;	// Saves the GameObject parameters to the file
-	//virtual void Load(ifstream &Infile) = 0;	// Loads and Reads the GameObject parameters from the file
-
+	virtual void Save(ofstream &OutFile);	// Saves the GameObject parameters to the file
+	virtual void Load(ifstream &Infile);	// Loads and Reads the GameObject parameters from the file
+	// Shelt el = 0 mn el etnen 3shan homa el etnen me7tageen yeb2o plain 3shan yeb2o 3andohom default 
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
 
 	virtual ~Card(); // A Virtual Destructor

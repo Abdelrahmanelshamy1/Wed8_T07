@@ -1,9 +1,13 @@
 #include "Card.h"
 
+int Card::nextID = 0;
 
 Card::Card(const CellPosition & pos) // sets the cell position of the Card
 {
 	position = pos; // Sets Position
+	nextID += 1;
+	cardID = nextID;
+
 }
 
 CellPosition Card::GetPosition() const
@@ -23,6 +27,17 @@ string Card::GetCardCode()
 	return cardCode;
 }
 
+int Card::GetCardID() const{
+	return cardID;
+}
+
+void Card::SetCardID(int id) {
+	cardID = id;
+	if (id > nextID) {
+		nextID = id;
+	}
+}
+
 
 void Card::Draw(Output* pOutput, bool highlighted) const
 {
@@ -35,6 +50,17 @@ void Card::ReadCardInputs(Grid * pGrid)
 	// we should not make it pure virtual because some Cards doesn't have parameters
 	// and if we make it pure virtual, that will make those Cards abstract classes
 }
+void Card::Save(ofstream& OutFile)
+{
+	
+}
+void Card::Load(ifstream& Infile)
+{
+	
+}
+
+
+
 
 
 Card::~Card()
