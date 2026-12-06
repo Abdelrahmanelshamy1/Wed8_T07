@@ -76,10 +76,43 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	case TO_DESIGN_MODE:
 		pOutput->CreateDesignModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
 		break;
+	
+	//----------DESIGN MODE(OMAR)-----------------
+	case SELECT_CARD:
+		pOutput->PrintMessage("SELECT_CARD: not implemented yet");
+		// pAct = new SelectCardAction(this);
+		break;
+	case COPY_CARD:
+		pOutput->PrintMessage("COPY_CARD: not implemented yet");
+		// pAct = new CopyCardAction(this);
+		break;
+	case PASTE_CARD:
+		pOutput->PrintMessage("PASTE_CARD: not implemented yet");
+		// pAct = new PasteCardAction(this);
+		break;
+	case DELETE_CARD:
+		pOutput->PrintMessage("DELETE_CARD: not implemented yet");
+		// pAct = new DeleteCardAction(this);
+		break;
+	case MOVE_CARD:
+		pOutput->PrintMessage("MOVE_CARD: not implemented yet");
+		// pAct = new MoveCardAction(this);
+		break;
+	case SHUFFLE_CARD:
+		pOutput->PrintMessage("SHUFFLE_CARD: not implemented yet");
+		// pAct = new ShuffleCardAction(this);
+		break;
+	case SAVE_GRID:
+		pOutput->PrintMessage("SAVE_GRID: not implemented yet");
+		// pAct = new SaveGridAction(this);
+		break;
+	case OPEN_GRID:
+		pOutput->PrintMessage("OPEN_GRID: not implemented yet");
+		// pAct = new OpenGridAction(this);
+		break;
 
-		
+		//------PLAY MODE(ABDO)---------
 
-		///TODO: Add a case for EACH Action type in the Design mode or Play mode
 
 
 
