@@ -181,6 +181,13 @@
     <ClCompile Include="ChessCard.cpp">
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
+    <ClCompile Include="Card_BNS.cpp" />
+    <ClCompile Include="Card_CEL.cpp" />
+    <ClCompile Include="Card_CRD.cpp" />
+    <ClCompile Include="Card_DIC.cpp" />
+    <ClCompile Include="Card_MOV.cpp" />
+    <ClCompile Include="Card_NYT.cpp" />
+    <ClCompile Include="Card_SNK.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -289,6 +296,13 @@
     <ClInclude Include="ChessCard.h">
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
+    <ClInclude Include="Card_BNS.h" />
+    <ClInclude Include="Card_CEL.h" />
+    <ClInclude Include="Card_CRD.h" />
+    <ClInclude Include="Card_DIC.h" />
+    <ClInclude Include="Card_MOV.h" />
+    <ClInclude Include="Card_NYT.h" />
+    <ClInclude Include="Card_SNK.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

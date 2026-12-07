@@ -3,6 +3,13 @@
 #include "Input.h"
 #include "Output.h"
 #include "Card_LDR.h"
+#include "Card_SNK.h"
+#include "Card_CEL.h"
+#include "Card_CRD.h"
+#include "Card_MOV.h"
+#include "Card_DIC.h"
+#include "Card_BNS.h"
+#include "Card_NYT.h"
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
@@ -46,14 +53,20 @@ void AddCardAction::Execute()
 
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
 	ReadActionParameters(); 
+
+	Grid* pGrid = pManager->GetGrid();
 	
 	// 2- If condition on the "cardCode" and create the appropriate card object type
+	if (!cardPosition.IsValidCell())
+	{
+		pGrid->PrintErrorMessage("Error: You must click on a cell inside the grid! Click to continue...");
+	}
 
 	Card * pCard = NULL; // will point to the card object type
+	
+	
 	if (cardCode == "LDR")
 		pCard = new Card_LDR(cardPosition);
-
-	///TODO: Add the remaining else-if-condition cases of other card types
 
 
 
