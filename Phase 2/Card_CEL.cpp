@@ -1,0 +1,50 @@
+#include "Card_CEL.h"
+#include "Grid.h"
+#include "Player.h"
+#include "Cell.h"
+#include "Input.h"
+#include "Output.h"
+
+Card_CEL::Card_CEL(const CellPosition& pos)
+    : NormalCard(pos)
+{
+    cardCode = "CEL";
+}
+Card_CEL::~Card_CEL(void)
+{
+}
+void Card_CEL::ReadCardInputs(Grid* pGrid)
+{
+    Input* pInput = pGrid->GetInput();
+    Output* pOutput = pGrid->GetOutput();
+
+    pOutput->PrintMessage("New Card_CEL: Click destination cell");
+
+    CellPosition dest;
+
+    do
+    {
+        dest = pInput->GetCellClicked();
+
+        if (dest.GetCellNum() == position.GetCellNum())
+        {
+            pOutput->PrintMessage(
+                "Destination cannot be the same cell. Click another cell."
+            );
+        }
+
+    } while (dest.GetCellNum() == position.GetCellNum());
+
+    destinationCell = dest;
+
+    pOutput->ClearStatusBar();
+}
+
+void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
+{
+    pGrid->PrintErrorMessage(
+        "You have reached a CEL card. Click to continue ..."
+    );
+
+    pGrid->UpdatePlayerCell(pPlayer, destinationCell);
+}

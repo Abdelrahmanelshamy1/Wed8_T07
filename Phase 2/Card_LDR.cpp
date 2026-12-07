@@ -12,7 +12,7 @@ Card_LDR::~Card_LDR(void)
 void Card_LDR::SetRows(int rows)
 {
 	///TOODO: Make any needed validations (if any)
-
+	if (rows>0)
 	this->rows = rows;
 }
 
@@ -45,7 +45,7 @@ void Card_LDR::ReadCardInputs(Grid * pGrid)
 
 void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 {
-
+		
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- As written below the "Roll Dice" action in the document ==> Check the Project Document
@@ -53,12 +53,19 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	
 	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ", Rows=" + to_string(rows) + ">" + ". Click to continue ...");
 
+	CellPosition currentPos =
+		pPlayer->GetCell()->GetCellPosition();
 
+	int currentCellNum = currentPos.GetCellNum();
+
+	int destinationCellNum =
+		currentCellNum + rows * NumHorizontalCells;
+
+	CellPosition destinationPos(destinationCellNum);
+
+	pGrid->UpdatePlayerCell(pPlayer, destinationPos);
 	// 2- Move the player up the number of "rows"
 	
 	///TODO: Complete the function as described in part 2
-
-
-
 
 }
