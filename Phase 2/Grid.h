@@ -25,8 +25,9 @@ class Grid
 	int currPlayerNumber;   // The player number that has the turn to play 
 							// currPlayerNumber is: from 0 to MaxPlayerCount - 1
 
-	Card * clipboard;	   // This is used in general in copy/cut/paste card (should be set in copy/cut and got in paste)
+	Card * clipboard;	// This is used in general in copy/cut/paste card (should be set in copy/cut and got in paste)
 
+	Card* selectCard;
 	bool endGame;	       // A boolean indicating if the Game is ended or not (a player reaches the end cell of the grid or not)
 
 public:
@@ -52,7 +53,11 @@ public:
 	Output * GetOutput() const; // Gets a Pointer to the Output 
 
 	void SetClipboard(Card * card);  // A setter to be used in copy/cut (in order NOT to break class responsibilities)
-	Card * GetClipboard() const;	 // A getter to be used in paste (in order NOT to break class responsibilities)
+	Card * GetClipboard() const; // A getter to be used in paste (in order NOT to break class responsibilities)
+
+	void SetSelectedCard(Card* pCard);
+	Card* GetSelectedCard() const;
+	Card* GetCardAtCell(const CellPosition& pos) const;
 
 	void SetEndGame(bool endGame);	 // A setter for endGame data member
 	bool GetEndGame() const;		 // A getter for endGame data member

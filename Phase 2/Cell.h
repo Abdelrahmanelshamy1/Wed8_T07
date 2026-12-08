@@ -30,7 +30,8 @@ public:
 	bool SetCard(Card * pGObj);	// A setter for pCard of the cell
 	                            // If the cell already contains a card, it does NOT add the object and returns false 
 
-	Card * GetCard() const;     // A getter for pCard of the cell
+	Card * GetCard() const; // A getter for pCard of the cell
+	void SetHighlight(bool isHighlighted);
 	
 	// ======= Drawing Functions ======= 
 

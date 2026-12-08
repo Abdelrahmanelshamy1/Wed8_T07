@@ -3,6 +3,7 @@
 #include "Grid.h"
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
+#include "SelectCardAction.h"
 
 ///TODO: Add #include for all action types
 
@@ -79,8 +80,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	
 	//----------DESIGN MODE(OMAR)-----------------
 	case SELECT_CARD:
-		pOutput->PrintMessage("SELECT_CARD: not implemented yet");
-		// pAct = new SelectCardAction(this);
+		pAct = new SelectCardAction(this);
 		break;
 	case COPY_CARD:
 		pOutput->PrintMessage("COPY_CARD: not implemented yet");

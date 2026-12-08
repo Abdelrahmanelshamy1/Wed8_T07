@@ -67,7 +67,11 @@ void AddCardAction::Execute()
 	
 	if (cardCode == "LDR")
 		pCard = new Card_LDR(cardPosition);
-
+	else if (cardCode == "SNK")
+		pCard = new Card_SNK(cardPosition);
+	else if (cardCode == "CEL")
+		pCard = new Card_CEL(cardPosition);
+	
 
 
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)

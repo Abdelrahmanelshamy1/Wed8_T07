@@ -27,6 +27,7 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize clipboard with NULL
 	clipboard = NULL;
+	selectCard = NULL;
 
 	// Initialize endGame with false
 	endGame = false;
@@ -104,6 +105,32 @@ Card * Grid::GetClipboard() const // to be used in paste
 	return clipboard;
 }
 
+void Grid::SetSelectedCard(Card* pCard)
+{
+	if (selectCard != NULL)
+	{
+		CellPosition oldPos = selectCard->GetPosition();
+		cellList[oldPos.VCell()][oldPos.HCell()]->SetHighlight(false);
+	}
+	selectCard = pCard;
+	if (selectCard != NULL)
+	{
+		CellPosition newPos = selectCard->GetPosition();
+		cellList[newPos.VCell()][newPos.HCell()]->SetHighlight(true);
+	}
+}
+	Card* Grid::GetSelectedCard() const
+	{
+		return selectCard;
+	}
+	Card* Grid::GetCardAtCell(const CellPosition& pos)const
+	{
+		if (!pos.IsValidCell())
+		{
+			return NULL;
+		}
+		return cellList[pos.VCell()][pos.HCell()]->GetCard();
+}
 void Grid::SetEndGame(bool endGame)
 {
 	this->endGame = endGame;

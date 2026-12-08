@@ -8,12 +8,14 @@ Cell::Cell(const CellPosition & pos) : position(pos)
 {
 	// initializes the data members (position & pCard)
 	pCard = NULL;
+	highlighted = false;
 }
 
 Cell::Cell(int v, int h) : position(v, h)
 {
 	// initializes the data members (position & pCard)
 	pCard = NULL;
+	highlighted = false;
 }
 
 
@@ -27,7 +29,7 @@ CellPosition Cell::GetCellPosition() const
 
 bool Cell::SetCard(Card * pGObj)
 {
-	if (pCard != NULL) // already contains one
+	if (pGObj!= NULL && pCard != NULL) // already contains one
 		return false; // do NOT add it and return false
 
 	pCard = pGObj;
@@ -38,7 +40,10 @@ Card * Cell::GetCard() const
 {
 	return pCard;
 }
-
+void Cell::SetHighlight(bool isHighlighted)
+{
+	highlighted = isHighlighted;
+}
 
 // ======= Drawing Functions ======= 
 
