@@ -41,7 +41,8 @@ void Player::Draw(Output* pOutput) const
 
 
 	///TODO: use the appropriate output function to draw the player with "playerColor"
-
+	CellPosition position = pCell->GetCellPosition();
+	pOutput->DrawPlayer(position, playerNum, playerColor);
 }
 
 void Player::ClearDrawing(Output* pOutput) const
@@ -56,9 +57,15 @@ void Player::ClearDrawing(Output* pOutput) const
 	//       You will use pCell->GetCard() of class Cell and GetCellColor() of class Card
 	//       (Note: NO need for the dynamic_cast here to know the color, 
 	//              the virtual GetCellColor() performs the operation)
-	
-	
+	CellPosition position = pCell->GetCellPosition();
+	if (pCell->GetCard() == NULL) {
+		cellColor = UI.CellColor_NoCard;
+	}
+	else {
+		cellColor = pCell->GetCard()->GetCellColor();
+	}
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+	pOutput->DrawPlayer(position, playerNum, cellColor);
 
 }
 
@@ -73,13 +80,29 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	// == Here are some guideline steps (numbered below) to implement this function ==
 	
 	// 1- Set the justRolledDiceNum with the passed diceNumber, this data is used in some cards
-
+	justRolledDiceNum = diceNumber;
 	// 2- Get the player current cell position, say "position", and add to it the diceNumber to update it with the new position
 	//    Using the appropriate function of CellPosition class
-
+	CellPosition position = pCell->GetCellPosition();
+	int newCellNum = position.GetCellNum() + justRolledDiceNum;
+	if (newCellNum > 100) {
+		pGrid->GetOutput()->PrintMessage("Roll too high to reach cell 100. Turn skipped.");
+		return;
+	}
+	else if (newCellNum == 100) {
+		pGrid->SetEndGame(true);
+	}
+	else {
+		position.AddCellNum(diceNumber);
+		pGrid->UpdatePlayerCell(this, position);
+		Card* pCard = pCell->GetCard();
+		if (pCard != NULL) {
+			pCard->Apply(pGrid, this);
+		}
+	}
+	
 	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
-
 	// 4- If the destination cell of the move contains another existing player, kill the existing player (Collision Rule)
 
 	// 5- Apply() the card of the reached destination cell (if any)
