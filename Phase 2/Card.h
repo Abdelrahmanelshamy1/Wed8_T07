@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Player.h"
 #include "CellPosition.h"
 #include <string>
@@ -51,9 +50,10 @@ public:
 
 	///TODO: Decide the parameters that you should pass to each function ====	
 	
-	virtual void Save(ofstream &OutFile);	// Saves the GameObject parameters to the file
-	virtual void Load(ifstream &Infile);	// Loads and Reads the GameObject parameters from the file
-	// Shelt el = 0 mn el etnen 3shan homa el etnen me7tageen yeb2o plain 3shan yeb2o 3andohom default 
+	void Save(ofstream& OutFile);	// Saves the GameObject parameters to the file
+	virtual void SaveExtras(ofstream& OutFile);
+
+	virtual void Load(ifstream& Infile);	// Loads and Reads the GameObject parameters from the file
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
 
 	virtual ~Card(); // A Virtual Destructor

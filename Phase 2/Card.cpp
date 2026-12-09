@@ -1,4 +1,7 @@
 #include "Card.h"
+#include <fstream>
+
+using namespace std;
 
 int Card::nextID = 0;
 
@@ -52,7 +55,12 @@ void Card::ReadCardInputs(Grid * pGrid)
 }
 void Card::Save(ofstream& OutFile)
 {
-	
+	OutFile << cardID << " " << cardCode << " " << position.GetCellNum();
+	SaveExtras(OutFile);
+	OutFile << endl;
+}
+void Card::SaveExtras(ofstream& OutFile) {
+
 }
 void Card::Load(ifstream& Infile)
 {
