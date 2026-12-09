@@ -52,7 +52,7 @@ public:
 	
 	void Save(ofstream& OutFile);	// Saves the GameObject parameters to the file
 	virtual void SaveExtras(ofstream& OutFile);
-
+	
 	virtual void Load(ifstream& Infile);	// Loads and Reads the GameObject parameters from the file
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
 
