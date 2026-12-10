@@ -23,3 +23,16 @@ void ChessCard::HighlightRange(Grid* pGrid, bool highlight) {
 		}
 	}
 }
+
+
+CellPosition ChessCard::WaitForClickInRange(Grid* pGrid) {
+	while (true) {
+		CellPosition clicked = pGrid->GetInput()->GetCellClicked();
+		if (clicked.IsValidCell() && IsInRange(clicked)) {
+			return clicked;
+		}
+		else {
+			pGrid->GetOutput()->PrintMessage("Click a Highlighted Cell.");
+		}
+	}
+}
