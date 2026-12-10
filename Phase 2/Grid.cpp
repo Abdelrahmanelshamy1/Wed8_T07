@@ -165,6 +165,17 @@ Player* Grid::GetOtherPlayerAtCell(const CellPosition& pos, Player* pAsker) cons
 	return NULL;
 }
 
+void Grid::SetCellHighlight(const CellPosition& pos, bool highlighted) {
+	Cell* pCell = cellList[pos.VCell()][pos.HCell()];
+	pCell->SetHighlight(highlighted);
+	pCell->Draw(pOutput);
+	for (int i = 0; i < MaxPlayerCount; i++) {
+		if (playerList[i]->GetCell() == pCell) {
+			playerList[i]->Draw(pOutput);
+		}
+	}
+}
+
 
 // ========= Other Getters =========
 

@@ -30,6 +30,8 @@ void InputDiceAction::Execute() {
 	ReadActionParameters();
 	pGrid->GetCurrentPlayer()->Move(pGrid, diceValue);
 	pGrid->AdvanceCurrentPlayer();
+
+
 }
 
 InputDiceAction::~InputDiceAction() {

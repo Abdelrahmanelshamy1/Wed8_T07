@@ -66,7 +66,7 @@ public:
 
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 	Player* GetOtherPlayerAtCell(const CellPosition& pos, Player* pAsker) const;
-
+	void SetCellHighlight(const CellPosition& pos, bool highlighted);
 	// ========= Other Getters =========
 	
 	Player * GetCurrentPlayer() const;	// Gets a Pointer to the Current Player	                                    
