@@ -18,6 +18,8 @@ public:
 
 	///TODO: Add the NEW VIRTUAL FUNCTIONS needed for Chess Cards 
 
+	virtual bool IsInRange(const CellPosition& pos) const = 0;
+
 	virtual ~ChessCard();
 };
 
