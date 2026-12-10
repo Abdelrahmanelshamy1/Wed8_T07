@@ -38,6 +38,10 @@ public:
 
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
+
+	void Kill(Grid* pGrid);
+
+	bool isDead() const;
 	
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(health, lives)

@@ -95,11 +95,17 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	else {
 		position.AddCellNum(diceNumber);
 		pGrid->UpdatePlayerCell(this, position);
+		Player* pOnCell = pGrid->GetOtherPlayerAtCell(position, this);
+		if (pOnCell != NULL) {
+			pOnCell->Kill(pGrid);
+			pGrid->GetOutput()->PrintMessage("P" + to_string(pOnCell->playerNum) + " was killed by collision!");
+		}
 		Card* pCard = pCell->GetCard();
 		if (pCard != NULL) {
 			pCard->Apply(pGrid, this);
 		}
 	}
+	
 	
 	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
@@ -113,6 +119,21 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 }
+
+void Player::Kill(Grid* pGrid) {
+	if (isDead()) {
+		return;
+	}
+	lives--;
+	health = 100;
+	CellPosition pos(1);
+	pGrid->UpdatePlayerCell(this, pos);
+}
+
+bool Player::isDead() const {
+	return lives == 0;
+}
+
 
 void Player::AppendPlayerInfo(string & playersInfo) const
 {

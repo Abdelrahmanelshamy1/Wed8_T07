@@ -146,6 +146,19 @@ void Grid::AdvanceCurrentPlayer()
 	currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount; // this generates value from 0 to MaxPlayerCount - 1 (0 to 3)
 }
 
+Player* Grid::GetOtherPlayerAtCell(const CellPosition& pos, Player* pAsker) const {
+	for (int i = 0; i < MaxPlayerCount; i++) {
+		if (playerList[i] == pAsker) {
+			continue;
+		}
+		if (playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum()) {
+			return playerList[i];
+		}
+	}
+	return NULL;
+}
+
+
 // ========= Other Getters =========
 
 
