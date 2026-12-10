@@ -182,6 +182,7 @@
     <ClCompile Include="CMUgraphicsLib\jpeg\jutils.c" />
     <ClCompile Include="Grid.cpp" />
     <ClCompile Include="Input.cpp" />
+    <ClCompile Include="InputDiceAction.cpp" />
     <ClCompile Include="NormalCard.cpp" />
     <ClCompile Include="Output.cpp" />
     <ClCompile Include="Player.cpp" />
@@ -229,6 +230,7 @@
     <ClInclude Include="Grid.h" />
     <ClInclude Include="Header.h" />
     <ClInclude Include="Input.h" />
+    <ClInclude Include="InputDiceAction.h" />
     <ClInclude Include="NormalCard.h" />
     <ClInclude Include="Output.h" />
     <ClInclude Include="Player.h" />

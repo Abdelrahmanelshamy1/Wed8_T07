@@ -4,6 +4,7 @@
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
 #include "SelectCardAction.h"
+#include "InputDiceAction.h"
 
 ///TODO: Add #include for all action types
 
@@ -112,8 +113,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 		//------PLAY MODE(ABDO)---------
-
-
+	case INPUT_DICE_VALUE:
+		pAct = new InputDiceAction(this);
+		break;
 
 
 	case STATUS:	// a click on the status bar ==> no action
