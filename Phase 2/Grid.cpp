@@ -143,7 +143,14 @@ bool Grid::GetEndGame() const
 
 void Grid::AdvanceCurrentPlayer()
 {
-	currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount; // this generates value from 0 to MaxPlayerCount - 1 (0 to 3)
+	int steps = 0;
+	do {
+		currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
+		steps++;
+		if (!playerList[currPlayerNumber]->isDead()) {
+			break;
+		}
+	} while (steps < MaxPlayerCount);
 }
 
 Player* Grid::GetOtherPlayerAtCell(const CellPosition& pos, Player* pAsker) const {
