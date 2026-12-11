@@ -37,6 +37,13 @@ void PasteCardAction::Execute()
         return;
     }
 
+
+    if (!originalCard->IsValidPosition(pastePosition))
+    {
+        pGrid->PrintErrorMessage("Error: This card cannot be placed in that cell!");
+        return;
+    }
+
     Card* copiedCard = originalCard->CloneTo(pastePosition);
 
     if (!pGrid->AddCardToCell(copiedCard))

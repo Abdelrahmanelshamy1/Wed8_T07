@@ -92,3 +92,12 @@ void Card::Load(ifstream& Infile)
 Card::~Card()
 {
 }
+
+bool Card::IsValidPosition(const CellPosition& pos) const
+{
+	if (!pos.IsValidCell())
+		return false;
+
+	int cellNum = pos.GetCellNum();
+	return cellNum != 1 && cellNum != NumVerticalCells * NumHorizontalCells;
+}

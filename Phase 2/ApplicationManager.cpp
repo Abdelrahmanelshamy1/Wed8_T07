@@ -5,6 +5,7 @@
 #include "RollDiceAction.h"
 #include "SelectCardAction.h"
 #include "DeleteCardAction.h"
+#include "MoveCardAction.h"
 #include "CopyCardAction.h"
 #include "PasteCardAction.h"
 #include "InputDiceAction.h"
@@ -102,8 +103,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		pAct = new DeleteCardAction(this);
 		break;
 	case MOVE_CARD:
-		pOutput->PrintMessage("MOVE_CARD: not implemented yet");
-		// pAct = new MoveCardAction(this);
+		pAct = new MoveCardAction(this);
 		break;
 	case SHUFFLE_CARD:
 		pOutput->PrintMessage("SHUFFLE_CARD: not implemented yet");
