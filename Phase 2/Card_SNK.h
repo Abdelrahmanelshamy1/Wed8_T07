@@ -15,5 +15,11 @@ public:
 
     virtual void Apply(Grid* pGrid, Player* pPlayer);
 
+    virtual Card* CloneTo(const CellPosition& newPosition) const;
+
+    virtual void SaveExtras(ofstream& OutFile);
+
+    virtual void Load(ifstream& Infile);
+
     virtual ~Card_SNK();
 };

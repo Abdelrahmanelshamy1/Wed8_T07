@@ -12,6 +12,13 @@ Card::Card(const CellPosition & pos) // sets the cell position of the Card
 	cardID = nextID;
 
 }
+Card::Card(const Card& other)
+{
+	position = other.position;
+	cardCode = other.cardCode;
+	nextID++;
+	cardID = nextID;
+}
 
 CellPosition Card::GetPosition() const
 {
@@ -64,11 +71,21 @@ void Card::SaveExtras(ofstream& OutFile) {
 }
 void Card::Load(ifstream& Infile)
 {
-	
+	int id;
+	string code;
+	int cellNum;
+
+	Infile >> id >> code >> cellNum; 
+
+	if (!Infile)
+	{
+		return;
+	}
+
+	SetCardID(id);
+	cardCode = code;
+	position = CellPosition(cellNum);
 }
-
-
-
 
 
 Card::~Card()

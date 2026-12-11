@@ -4,12 +4,20 @@
 #include "Cell.h"
 #include "Input.h"
 #include "Output.h"
+#include <fstream>
 
 Card_CEL::Card_CEL(const CellPosition& pos)
     : NormalCard(pos)
 {
     cardCode = "CEL";
 }
+
+Card* Card_CEL::CloneTo(const CellPosition& newPosition) const
+{
+    Card_CEL* copy = new Card_CEL(*this);
+    copy->position = newPosition;
+}
+
 Card_CEL::~Card_CEL(void)
 {
 }
@@ -47,4 +55,17 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
     );
 
     pGrid->UpdatePlayerCell(pPlayer, destinationCell);
+}
+void Card_CEL::SaveExtras(ofstream& OutFile)
+{
+    OutFile << " " << destinationCell.GetCellNum();
+}
+
+void Card_CEL::Load(ifstream& Infile)
+{
+    Card::Load(Infile);
+
+    int destinationNum;
+    Infile >> destinationNum;
+    destinationCell = CellPosition(destinationNum);
 }
