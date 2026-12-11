@@ -134,6 +134,15 @@ bool Player::isDead() const {
 	return lives == 0;
 }
 
+void Player::Reset(Grid* pGrid) {
+	lives = 3;
+	health = 100;
+	CellPosition pos(1);
+	pGrid->UpdatePlayerCell(this, pos);
+	this->justRolledDiceNum = 0;
+}
+
+
 
 void Player::AppendPlayerInfo(string & playersInfo) const
 {

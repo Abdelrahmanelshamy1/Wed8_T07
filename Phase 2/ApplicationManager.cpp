@@ -5,6 +5,7 @@
 #include "RollDiceAction.h"
 #include "SelectCardAction.h"
 #include "InputDiceAction.h"
+#include "NewGameAction.h"
 
 ///TODO: Add #include for all action types
 
@@ -115,6 +116,10 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		//------PLAY MODE(ABDO)---------
 	case INPUT_DICE_VALUE:
 		pAct = new InputDiceAction(this);
+		break;
+
+	case NEW_GAME:
+		pAct = new NewGameAction(this);
 		break;
 
 

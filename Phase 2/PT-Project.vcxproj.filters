@@ -190,6 +190,7 @@
     <ClCompile Include="Card_SNK.cpp" />
     <ClCompile Include="SelectCardAction.cpp" />
     <ClCompile Include="InputDiceAction.cpp" />
+    <ClCompile Include="NewGameAction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -308,6 +309,7 @@
     <ClInclude Include="Header.h" />
     <ClInclude Include="SelectCardAction.h" />
     <ClInclude Include="InputDiceAction.h" />
+    <ClInclude Include="NewGameAction.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

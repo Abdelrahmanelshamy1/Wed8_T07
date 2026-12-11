@@ -177,6 +177,15 @@ void Grid::SetCellHighlight(const CellPosition& pos, bool highlighted) {
 }
 
 
+void Grid::ResetGame() {
+	for (int i = 0; i < MaxPlayerCount; i++) {
+		playerList[i]->Reset(this);
+	}
+	currPlayerNumber = 0;
+	endGame = false;
+}
+
+
 // ========= Other Getters =========
 
 
