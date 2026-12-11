@@ -255,6 +255,7 @@ Grid::~Grid()
 	{
 		for (int j = 0; j < NumHorizontalCells; j++) 
 		{
+			delete cellList[i][j]->GetCard();
 			delete cellList[i][j];
 		}
 	}
