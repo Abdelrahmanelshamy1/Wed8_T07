@@ -4,7 +4,12 @@
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
 #include "SelectCardAction.h"
+#include "DeleteCardAction.h"
+#include "CopyCardAction.h"
+#include "PasteCardAction.h"
 #include "InputDiceAction.h"
+#include "SaveGridAction.h"
+#include "OpenGridAction.h"
 #include "NewGameAction.h"
 
 ///TODO: Add #include for all action types
@@ -85,16 +90,13 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		pAct = new SelectCardAction(this);
 		break;
 	case COPY_CARD:
-		pOutput->PrintMessage("COPY_CARD: not implemented yet");
-		// pAct = new CopyCardAction(this);
+		pAct = new CopyCardAction(this);
 		break;
 	case PASTE_CARD:
-		pOutput->PrintMessage("PASTE_CARD: not implemented yet");
-		// pAct = new PasteCardAction(this);
+		pAct = new PasteCardAction(this);
 		break;
 	case DELETE_CARD:
-		pOutput->PrintMessage("DELETE_CARD: not implemented yet");
-		// pAct = new DeleteCardAction(this);
+		pAct = new DeleteCardAction(this);
 		break;
 	case MOVE_CARD:
 		pOutput->PrintMessage("MOVE_CARD: not implemented yet");
@@ -105,12 +107,10 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		// pAct = new ShuffleCardAction(this);
 		break;
 	case SAVE_GRID:
-		pOutput->PrintMessage("SAVE_GRID: not implemented yet");
-		// pAct = new SaveGridAction(this);
+		pAct = new SaveGridAction(this);
 		break;
 	case OPEN_GRID:
-		pOutput->PrintMessage("OPEN_GRID: not implemented yet");
-		// pAct = new OpenGridAction(this);
+		pAct = new OpenGridAction(this);
 		break;
 
 		//------PLAY MODE(ABDO)---------

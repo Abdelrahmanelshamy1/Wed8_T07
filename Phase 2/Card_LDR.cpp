@@ -1,8 +1,16 @@
 #include "Card_LDR.h"
+#include <fstream>
 
 Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell position of the card
 {
 	cardCode = "LDR"; // set the inherited cardCode data member
+}
+
+Card* Card_LDR::CloneTo(const CellPosition& newPosition) const
+{
+	Card_LDR* copy = new Card_LDR(*this);
+	copy->position = newPosition;
+	return copy;
 }
 
 Card_LDR::~Card_LDR(void)
@@ -68,4 +76,14 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	
 	///TODO: Complete the function as described in part 2
 
+}
+
+void Card_LDR::SaveExtras(ofstream& OutFile)
+{
+	OutFile << " " << rows;
+}
+void Card_LDR::Load(ifstream& Infile)
+{
+	Card::Load(Infile);
+	Infile >> rows;
 }

@@ -4,11 +4,18 @@
 #include "Cell.h"
 #include "Input.h"
 #include "Output.h"
+#include <fstream>
 
 Card_SNK::Card_SNK(const CellPosition& pos)
     : NormalCard(pos)
 {
     cardCode = "SNK";
+}
+
+Card* Card_SNK::CloneTo(const CellPosition& newPosition) const
+{
+    Card_SNK* copy = new Card_SNK(*this);
+    copy->position = newPosition;
 }
 
 Card_SNK::~Card_SNK()
@@ -50,4 +57,13 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
     CellPosition destinationPos(destinationCellNum);
 
     pGrid->UpdatePlayerCell(pPlayer, destinationPos);
+}
+void Card_SNK::SaveExtras(ofstream& OutFile)
+{
+    OutFile << " " << rows;
+}
+void Card_SNK::Load(ifstream& Infile)
+{
+    Card::Load(Infile);
+    Infile >> rows;
 }
