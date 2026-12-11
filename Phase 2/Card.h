@@ -32,7 +32,7 @@ public:
 
 	void SetCardID(int id);
 
-	virtual Card* CloneTo(const CellPosition& newPosition) const;
+	virtual Card* CloneTo(const CellPosition& newPosition) const = 0;
 
 	void Draw(Output* pOutput, bool highlighted) const;  // Draws a cell containing the "cardCode" in cell "position" with the correct color
 	                                                  // It is not a virtual function, because same implementation for any Card Type

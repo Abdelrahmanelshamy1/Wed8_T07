@@ -15,7 +15,7 @@ void PasteCardAction::ReadActionParameters()
 	Grid* pGrid = pManager->GetGrid();
 
 	pGrid->GetOutput()->PrintMessage("Click an empty cell to paste the card:");
-	pastePositon = pGrid->GetInput()->GetCellClicked();
+	pastePosition = pGrid->GetInput()->GetCellClicked();
 }
 void PasteCardAction::Execute()
 {
@@ -31,7 +31,7 @@ void PasteCardAction::Execute()
 
     ReadActionParameters();
 
-    if (!pastePositon.IsValidCell())
+    if (!pastePosition.IsValidCell())
     {
         pGrid->PrintErrorMessage("Error: Click a cell inside the grid!");
         return;

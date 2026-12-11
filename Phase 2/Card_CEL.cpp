@@ -16,6 +16,7 @@ Card* Card_CEL::CloneTo(const CellPosition& newPosition) const
 {
     Card_CEL* copy = new Card_CEL(*this);
     copy->position = newPosition;
+    return copy;
 }
 
 Card_CEL::~Card_CEL(void)

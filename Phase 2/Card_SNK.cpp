@@ -16,6 +16,7 @@ Card* Card_SNK::CloneTo(const CellPosition& newPosition) const
 {
     Card_SNK* copy = new Card_SNK(*this);
     copy->position = newPosition;
+    return copy;
 }
 
 Card_SNK::~Card_SNK()

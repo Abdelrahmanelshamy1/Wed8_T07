@@ -4,7 +4,7 @@
 
 class PasteCardAction : public Action
 {
-	CellPosition pastePositon;
+	CellPosition pastePosition;
 
 public:
 	PasteCardAction(ApplicationManager* pApp);
