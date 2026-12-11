@@ -140,6 +140,7 @@
     <ClCompile Include="Card_LDR.cpp" />
     <ClCompile Include="Card_MOV.cpp" />
     <ClCompile Include="Card_NYT.cpp" />
+    <ClCompile Include="Card_ROK.cpp" />
     <ClCompile Include="Card_SNK.cpp" />
     <ClCompile Include="Cell.cpp" />
     <ClCompile Include="CellPosition.cpp" />
@@ -210,6 +211,7 @@
     <ClInclude Include="Card_LDR.h" />
     <ClInclude Include="Card_MOV.h" />
     <ClInclude Include="Card_NYT.h" />
+    <ClInclude Include="Card_ROK.h" />
     <ClInclude Include="Card_SNK.h" />
     <ClInclude Include="Cell.h" />
     <ClInclude Include="CellPosition.h" />

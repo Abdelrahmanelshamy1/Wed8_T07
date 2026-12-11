@@ -10,6 +10,7 @@
 #include "Card_NYT.h"
 #include "Card_BNS.h"
 #include "Card_DIC.h"
+#include "Card_ROK.h"
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
@@ -77,6 +78,8 @@ void AddCardAction::Execute()
 		pCard = new Card_BNS(cardPosition);
 	else if (cardCode == "DIC")
 		pCard = new Card_DIC(cardPosition);
+	else if (cardCode == "ROK")
+		pCard = new Card_ROK(cardPosition);
 
 
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
