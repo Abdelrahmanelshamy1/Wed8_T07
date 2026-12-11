@@ -11,6 +11,7 @@
 #include "SaveGridAction.h"
 #include "OpenGridAction.h"
 #include "NewGameAction.h"
+#include "SwitchToPlayModeAction.h"
 
 ///TODO: Add #include for all action types
 
@@ -73,7 +74,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case TO_PLAY_MODE:
-		pOutput->CreatePlayModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
+		pAct = new SwitchToPlayModeAction(this); // temporary till you made its action class (CHANGE THIS LATTER)
 		break;
 
 	case ROLL_DICE:
