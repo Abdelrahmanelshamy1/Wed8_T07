@@ -13,6 +13,8 @@ class Player
 	int lives;	     	   // current number of player lives
 	int health;		       // current value of player's health
 	int justRolledDiceNum; // the current dice number which is just rolled by the player
+	bool extraRoll;
+	bool skipNextRoll;
 	
 public:
 
@@ -42,8 +44,14 @@ public:
 	void Kill(Grid* pGrid);
 
 	bool isDead() const;
-
+	int GetHealth() const;
+	void SetHealth(int health);
 	void Reset(Grid* pGrid);
+	bool GetExtraRoll() const;
+	void SetExtraRoll(bool value);
+
+	bool GetSkipNextRoll() const;
+	void SetSkipNextRoll(bool value);
 	
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(health, lives)

@@ -153,3 +153,36 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(health) + ", ";
 	playersInfo += to_string(lives) + ")";
 }
+int Player::GetHealth() const
+{
+	return health;
+}
+
+void Player::SetHealth(int health)
+{
+	if (health < 0)
+		this->health = 0;
+	else if (health > 100)
+		this->health = 100;
+	else
+		this->health = health;
+}
+bool Player::GetExtraRoll() const
+{
+	return extraRoll;
+}
+
+void Player::SetExtraRoll(bool value)
+{
+	extraRoll = value;
+}
+
+bool Player::GetSkipNextRoll() const
+{
+	return skipNextRoll;
+}
+
+void Player::SetSkipNextRoll(bool value)
+{
+	skipNextRoll = value;
+}
