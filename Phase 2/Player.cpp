@@ -24,7 +24,8 @@ Cell* Player::GetCell() const
 
 void Player::SetLives(int lives)
 {
-	// Make any needed validations
+	if (lives < 0) lives = 0;
+	if (lives > 3) lives = 3;
 	this->lives = lives;
 }
 
@@ -32,7 +33,50 @@ int Player::GetLives() const
 {
 	return lives;
 }
+void Player::SetHealth(int health)
+{
+	if (health < 0) health = 0;
+	if (health > 100) health = 100;
+	this->health = health;
+}
 
+int Player::GetHealth() const
+{
+	return health;
+
+}
+void Player::SetExtraRoll(bool value)
+{
+	extraRoll = value;
+}
+bool Player::HasExtraRoll() const
+{
+	return extraRoll;
+}
+
+bool Player::ConsumeExtraRoll()
+{
+	bool hadExtraRoll = extraRoll;
+	extraRoll = false;
+	return hadExtraRoll;
+}
+
+void Player::SetSkipNextRoll(bool value)
+{
+	skipNextRoll = value;
+}
+
+bool Player::ConsumeSkipNextRoll()
+{
+	bool mustSkip = skipNextRoll;
+	skipNextRoll = false;
+	return mustSkip;
+}
+
+int Player::GetJustRolledDiceNum() const
+{
+	return justRolledDiceNum;
+}
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOutput) const
@@ -143,46 +187,10 @@ void Player::Reset(Grid* pGrid) {
 }
 
 
-int Player::GetJustRolledDiceNum() const
-{
-	return justRolledDiceNum;
-}
 void Player::AppendPlayerInfo(string & playersInfo) const
 {
 	playersInfo += "P" + to_string(playerNum) + "(" ;
 	playersInfo += to_string(health) + ", ";
 	playersInfo += to_string(lives) + ")";
 }
-int Player::GetHealth() const
-{
-	return health;
-}
 
-void Player::SetHealth(int health)
-{
-	if (health < 0)
-		this->health = 0;
-	else if (health > 100)
-		this->health = 100;
-	else
-		this->health = health;
-}
-bool Player::GetExtraRoll() const
-{
-	return extraRoll;
-}
-
-void Player::SetExtraRoll(bool value)
-{
-	extraRoll = value;
-}
-
-bool Player::GetSkipNextRoll() const
-{
-	return skipNextRoll;
-}
-
-void Player::SetSkipNextRoll(bool value)
-{
-	skipNextRoll = value;
-}

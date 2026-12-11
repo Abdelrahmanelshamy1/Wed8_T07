@@ -29,16 +29,30 @@ void RollDiceAction::Execute()
 		return;
 	}
 	// -- If not ended, do the following --:
+	Player* currentPlayer = pGrid->GetCurrentPlayer();
 
+	// A skip flag is consumed only when this player's next turn arrives.
+	if (currentPlayer->ConsumeSkipNextRoll())
+	{
+		pGrid->GetOutput()->PrintMessage("Your next roll is skipped.");
+		pGrid->AdvanceCurrentPlayer();
+		return;
+	}
 	// 2- Generate a random number from 1 to 6 --> This step is done for you
 	srand((int)time(NULL)); // time is for different seed each run
-	int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
+	do {
+		int diceNumber = 1 + rand() % 6;// from 1 to 6 --> should change seed
 
-	// 3- Get the "current" player from pGrid
-	Player* currentPlayer = pGrid->GetCurrentPlayer();
+		// 3- Get the "current" player from pGrid
+		currentPlayer->Move(pGrid, diceNumber);
+
+		if (pGrid->GetEndGame())
+			break;
+	}
 	// 4- Move the currentPlayer using function Move of class player
-	currentPlayer->Move(pGrid, diceNumber);
+	while (currentPlayer->ConsumeExtraRoll());
 	// 5- Advance the current player number of pGrid
+	if (!pGrid->GetEndGame())
 	pGrid->AdvanceCurrentPlayer();
 
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).

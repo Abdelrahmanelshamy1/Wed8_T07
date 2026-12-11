@@ -1,84 +1,127 @@
 #include "Card_NYT.h"
-#include <fstream>
+#include "Grid.h"
+#include "Player.h"
+#include "Input.h"
+#include "Output.h"
 
-Card_NYT::Card_NYT(const CellPosition& pos)
-	: ChessCard(pos)
+#include <cstdlib>  // abs
+
+Card_NYT::Card_NYT(const CellPosition& pos) : ChessCard(pos)
 {
-	cardCode = "NYT";
+    cardCode = "NYT";
 }
 
-Card* Card_NYT::CloneTo(const CellPosition& newPosition) const
+Card_NYT::~Card_NYT()
 {
-	Card_NYT* copy = new Card_NYT(*this);
-	copy->position = newPosition;
-	return copy;
-}
-
-Card_NYT::~Card_NYT(void)
-{
-}
-
-void Card_NYT::ReadCardInputs(Grid* pGrid)
-{
-	// No inputs
 }
 
 bool Card_NYT::IsInRange(const CellPosition& pos) const
 {
-	int dr = abs(pos.VCell() - position.VCell());
-	int dc = abs(pos.HCell() - position.HCell());
+    if (!pos.IsValidCell())
+        return false;
 
-	return (dr == 2 && dc == 1) ||
-		(dr == 1 && dc == 2);
+    CellPosition cardPos = GetPosition();
+    int verticalDistance = abs(pos.VCell() - cardPos.VCell());
+    int horizontalDistance = abs(pos.HCell() - cardPos.HCell());
+
+    // A chess knight moves two cells in one direction and one cell sideways.
+    return (verticalDistance == 2 && horizontalDistance == 1) ||
+        (verticalDistance == 1 && horizontalDistance == 2);
 }
 
 void Card_NYT::Apply(Grid* pGrid, Player* pPlayer)
 {
-	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ">. Click to continue ...");
+    Output* pOutput = pGrid->GetOutput();
+    Input* pInput = pGrid->GetInput();
 
-	HighlightRange(pGrid, true);
+    pGrid->PrintErrorMessage("You have reached a NYT card. Click to continue ...");
 
-	for (int i = 0; i < 2; i++)
-	{
-		CellPosition pos = WaitForClickInRange(pGrid);
+    // Highlight all valid knight destinations.
+    HighlightRange(pGrid, true);
 
-		Player* target =
-			pGrid->GetOtherPlayerAtCell(pos, pPlayer);
+    // Check whether at least one living player is anywhere in the knight range.
+    bool playerExistsInRange = false;
+    for (int cellNum = 1; cellNum <= NumVerticalCells * NumHorizontalCells; cellNum++)
+    {
+        CellPosition testPos(cellNum);
+        if (IsInRange(testPos) && pGrid->GetPlayerAtCell(testPos) != NULL)
+        {
+            playerExistsInRange = true;
+            break;
+        }
+    }
 
-		if (target != NULL)
-		{
-			Input* pInput = pGrid->GetInput();
-			Output* pOutput = pGrid->GetOutput();
+    // The player who stepped on the NYT card chooses two destinations.
+    // The same destination may be selected twice.
+    for (int selection = 1; selection <= 2; selection++)
+    {
+        CellPosition selectedPos;
+        Player* selectedPlayer = NULL;
 
-			pOutput->PrintMessage("Enter bonus type (life/health)");
+        while (true)
+        {
+            pOutput->PrintMessage("NYT: Click a highlighted cell (selection " +
+                to_string(selection) + " of 2).");
+            selectedPos = pInput->GetCellClicked();
 
-			string choice =
-				pInput->GetString(pOutput);
+            if (!IsInRange(selectedPos))
+            {
+                pOutput->PrintMessage("Invalid cell. Click one of the highlighted knight cells.");
+                continue;
+            }
 
-			if (choice == "life")
-			{
-				target->SetLives(
-					target->GetLives() + 1);
-			}
-			else
-			{
-				int bonus =
-					target->GetHealth() / 4;
+            selectedPlayer = pGrid->GetPlayerAtCell(selectedPos);
 
-				target->SetHealth(
-					target->GetHealth() + bonus);
-			}
-		}
-	}
+            // If any player is in the range, only occupied cells may be selected.
+            // If nobody is in the range, an empty cell is allowed by the card rules.
+            if (playerExistsInRange && selectedPlayer == NULL)
+            {
+                pOutput->PrintMessage("Choose a highlighted cell containing a player.");
+                continue;
+            }
 
-	HighlightRange(pGrid, false);
+            break;
+        }
+
+        if (selectedPlayer != NULL)
+        {
+            int choice = 0;
+            while (choice != 1 && choice != 2)
+            {
+                pOutput->PrintMessage("Choose reward: 1 = +1 life, 2 = +25% current health.");
+                choice = pInput->GetInteger(pOutput);
+                if (choice != 1 && choice != 2)
+                    pOutput->PrintMessage("Invalid choice. Enter 1 for life or 2 for health.");
+            }
+
+            if (choice == 1)
+            {
+                int newLives = selectedPlayer->GetLives() + 1;
+                if (newLives > 3)
+                    newLives = 3;
+                selectedPlayer->SetLives(newLives);
+            }
+            else
+            {
+                int currentHealth = selectedPlayer->GetHealth();
+                int healthBonus = currentHealth / 4; // 25% of current health
+                int newHealth = currentHealth + healthBonus;
+                if (newHealth > 100)
+                    newHealth = 100;
+                selectedPlayer->SetHealth(newHealth);
+            }
+        }
+        // If the range contains no players, the selected empty cell has no target
+        // and therefore no reward is applied.
+    }
+
+    // Always remove the highlights after the two selections.
+    HighlightRange(pGrid, false);
+    pOutput->ClearStatusBar();
 }
-
-void Card_NYT::SaveExtras(ofstream& OutFile)
+Card* Card_NYT::CloneTo(const CellPosition& newPosition) const
 {
-}
-
-void Card_NYT::Load(ifstream& Infile)
-{
-	Card::Load(Infile);
+    Card_NYT* copy = new Card_NYT(*this);
+    copy->position = newPosition;
+    return copy;
 }

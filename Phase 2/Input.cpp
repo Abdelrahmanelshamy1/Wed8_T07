@@ -175,8 +175,21 @@ CellPosition Input::GetCellClicked() const
 {
 	int x, y;
 	pWind->WaitMouseClick(x, y);	// Get the coordinates of the user click
+	CellPosition cellPos;	// Create a CellPosition object to be returned
+	{
+		int x, y;
+		pWind->WaitMouseClick(x, y);
+		CellPosition cellPos;
 
-	CellPosition cellPos;
+		if (x >= 0 && x < UI.width &&
+			y >= UI.ToolBarHeight && y < UI.height - UI.StatusBarHeight &&
+			UI.CellWidth > 0 && UI.CellHeight > 0)
+		{
+			cellPos.SetHCell(x / UI.CellWidth);
+			cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
+		}
+		return cellPos;
+	}
 
 	if (UI.InterfaceMode == MODE_DESIGN)
 	{

@@ -1,54 +1,54 @@
 #include "Card_DIC.h"
-#include <fstream>
+#include "Grid.h"
+#include "Player.h"
+#include "Input.h"
+#include "Output.h"
 
-Card_DIC::Card_DIC(const CellPosition& pos)
-	: NormalCard(pos)
+Card_DIC::Card_DIC(const CellPosition& pos) : NormalCard(pos)
 {
-	cardCode = "DIC";
-	action = "extra";
+    cardCode = "DIC";
+    extraRoll = true;
 }
 
-Card* Card_DIC::CloneTo(const CellPosition& newPosition) const
-{
-	Card_DIC* copy = new Card_DIC(*this);
-	copy->position = newPosition;
-	return copy;
-}
-
-Card_DIC::~Card_DIC(void)
+Card_DIC::~Card_DIC()
 {
 }
 
 void Card_DIC::ReadCardInputs(Grid* pGrid)
 {
-	Input* pInput = pGrid->GetInput();
-	Output* pOutput = pGrid->GetOutput();
+    Input* pInput = pGrid->GetInput();
+    Output* pOutput = pGrid->GetOutput();
+    string choice;
 
-	pOutput->PrintMessage("New Card_DIC: Enter action (extra/skip) ...");
+    while (true)
+    {
+        pOutput->PrintMessage("DIC: Enter E for an extra roll or S to skip the next roll.");
+        choice = pInput->GetString(pOutput);
+        if (choice == "E" || choice == "e" || choice == "S" || choice == "s")
+            break;
+        pOutput->PrintMessage("Invalid choice. Enter E or S.");
+    }
 
-	action = pInput->GetString(pOutput);
-
-	pOutput->ClearStatusBar();
+    extraRoll = (choice == "E" || choice == "e");
+    pOutput->ClearStatusBar();
 }
 
 void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 {
-	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ", Action=" + action + ">. Click to continue ...");
-
-	if (action == "extra")
-		pPlayer->SetExtraRoll(true);
-	else
-		pPlayer->SetSkipNextRoll(true);
+    if (extraRoll)
+    {
+        pPlayer->SetExtraRoll(true);
+        pGrid->GetOutput()->PrintMessage("DIC: You earned an extra roll on this turn.");
+    }
+    else
+    {
+        pPlayer->SetSkipNextRoll(true);
+        pGrid->GetOutput()->PrintMessage("DIC: Your next roll will be skipped.");
+    }
 }
-
-void Card_DIC::SaveExtras(ofstream& OutFile)
+Card* Card_DIC::CloneTo(const CellPosition& newPosition) const
 {
-	OutFile << " " << action;
-}
-
-void Card_DIC::Load(ifstream& Infile)
-{
-	Card::Load(Infile);
-
-	Infile >> action;
+    Card_DIC* copy = new Card_DIC(*this);
+    copy->position = newPosition;
+    return copy;
 }

@@ -26,7 +26,15 @@ public:
 	Cell* GetCell() const;			// A getter for the pCell
 
 	void SetLives(int lives);		// A setter for the lives
-	int GetLives() const;			// a getter for the lives
+	int GetLives() const;	// a getter for the lives
+	void SetHealth(int health);
+	int GetHealth() const;
+	void SetExtraRoll(bool value);
+	bool HasExtraRoll() const;
+	bool ConsumeExtraRoll();
+	void SetSkipNextRoll(bool value);
+	bool ConsumeSkipNextRoll();
+	int GetJustRolledDiceNum() const;
 
 	///TODO: You can add setters and getters for data members here (if needed)
 
@@ -40,18 +48,11 @@ public:
 
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
-	int GetJustRolledDiceNum() const;
 	void Kill(Grid* pGrid);
 
 	bool isDead() const;
-	int GetHealth() const;
-	void SetHealth(int health);
+	
 	void Reset(Grid* pGrid);
-	bool GetExtraRoll() const;
-	void SetExtraRoll(bool value);
-
-	bool GetSkipNextRoll() const;
-	void SetSkipNextRoll(bool value);
 	
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(health, lives)

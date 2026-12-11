@@ -1,72 +1,72 @@
+
 #include "Card_BNS.h"
-#include <fstream>
+#include "Grid.h"
+#include "Player.h"
+#include "Input.h"
+#include "Output.h"
 
-Card_BNS::Card_BNS(const CellPosition& pos)
-	: NormalCard(pos)
+Card_BNS::Card_BNS(const CellPosition& pos) : NormalCard(pos)
 {
-	cardCode = "BNS";
-	action = "health";
-	amount = 0;
+    cardCode = "BNS";
+    givesLives = true;
+    amount = 0;
 }
 
-Card* Card_BNS::CloneTo(const CellPosition& newPosition) const
-{
-	Card_BNS* copy = new Card_BNS(*this);
-	copy->position = newPosition;
-	return copy;
-}
-
-Card_BNS::~Card_BNS(void)
+Card_BNS::~Card_BNS()
 {
 }
 
 void Card_BNS::ReadCardInputs(Grid* pGrid)
 {
-	Input* pInput = pGrid->GetInput();
-	Output* pOutput = pGrid->GetOutput();
+    Input* pInput = pGrid->GetInput();
+    Output* pOutput = pGrid->GetOutput();
+    string choice;
 
-	pOutput->PrintMessage("New Card_BNS: Enter action (lives/health) ...");
-	action = pInput->GetSrting(pOutput);
+    while (true)
+    {
+        pOutput->PrintMessage("BNS: Enter L for lives or H for health.");
+        choice = pInput->GetString(pOutput);
+        if (choice == "L" || choice == "l" || choice == "H" || choice == "h")
+            break;
+    }
 
-	pOutput->PrintMessage("New Card_BNS: Enter amount ...");
-	amount = pInput->GetInteger(pOutput);
+    givesLives = (choice == "L" || choice == "l");
 
-	pOutput->ClearStatusBar();
+    int maximum = givesLives ? 3 : 100;
+    while (true)
+    {
+        pOutput->PrintMessage(givesLives ?
+            "BNS: Enter bonus lives (0 to 3):" :
+            "BNS: Enter bonus health (0 to 100):");
+        amount = pInput->GetInteger(pOutput);
+        if (amount >= 0 && amount <= maximum)
+            break;
+        pOutput->PrintMessage("Invalid amount. Enter a value within the allowed range.");
+    }
+
+    pOutput->ClearStatusBar();
 }
 
 void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 {
-	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ", Action=" + action + ", Amount=" + to_string(amount) + ">" + ". Click to continue ...");
+    if (givesLives)
+    {
+        pPlayer->SetLives(pPlayer->GetLives() + amount);
+        pGrid->GetOutput()->PrintMessage("BNS: Bonus lives applied (maximum 3). Click to continue.");
+    }
+    else
+    {
+        pPlayer->SetHealth(pPlayer->GetHealth() + amount);
+        pGrid->GetOutput()->PrintMessage("BNS: Bonus health applied (maximum 100). Click to continue.");
+    }
 
-	if (action == "lives")
-	{
-		int newLives = pPlayer->GetLives() + amount;
-
-		if (newLives > 3)
-			newLives = 3;
-
-		pPlayer->SetLives(newLives);
-	}
-	else
-	{
-		int newHealth = pPlayer->GetHealth() + amount;
-
-		if (newHealth > 100)
-			newHealth = 100;
-
-		pPlayer->SetHealth(newHealth);
-	}
+    int x, y;
+    pGrid->GetInput()->GetPointClicked(x, y);
+    pGrid->GetOutput()->ClearStatusBar();
 }
-
-void Card_BNS::SaveExtras(ofstream& OutFile)
+Card* Card_BNS::CloneTo(const CellPosition& newPosition) const
 {
-	OutFile << " " << action << " " << amount;
-}
-
-void Card_BNS::Load(ifstream& Infile)
-{
-	Card::Load(Infile);
-
-	Infile >> action;
-	Infile >> amount;
+    Card_BNS* copy = new Card_BNS(*this);
+    copy->position = newPosition;
+    return copy;
 }

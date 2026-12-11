@@ -7,9 +7,9 @@
 #include "Card_CEL.h"
 #include "Card_CRD.h"
 #include "Card_MOV.h"
-#include "Card_DIC.h"
-#include "Card_BNS.h"
 #include "Card_NYT.h"
+#include "Card_BNS.h"
+#include "Card_DIC.h"
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
@@ -71,7 +71,12 @@ void AddCardAction::Execute()
 		pCard = new Card_SNK(cardPosition);
 	else if (cardCode == "CEL")
 		pCard = new Card_CEL(cardPosition);
-	
+	else if (cardCode == "NYT")
+		pCard = new Card_NYT(cardPosition);
+	else if (cardCode == "BNS")
+		pCard = new Card_BNS(cardPosition);
+	else if (cardCode == "DIC")
+		pCard = new Card_DIC(cardPosition);
 
 
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)

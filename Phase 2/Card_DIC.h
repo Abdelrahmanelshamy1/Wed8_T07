@@ -1,28 +1,15 @@
 #pragma once
-#pragma once
 
 #include "NormalCard.h"
-#include <string>
-
-using namespace std;
 
 class Card_DIC : public NormalCard
 {
-private:
-	string action;
+    bool extraRoll; // true: grant an extra roll, false: skip next roll
 
 public:
-	Card_DIC(const CellPosition& pos);
-
-	Card* CloneTo(const CellPosition& newPosition) const;
-
-	virtual ~Card_DIC(void);
-
-	void ReadCardInputs(Grid* pGrid);
-
-	void Apply(Grid* pGrid, Player* pPlayer);
-
-	void SaveExtras(ofstream& OutFile);
-
-	void Load(ifstream& Infile);
+    Card_DIC(const CellPosition& pos);
+    virtual Card* CloneTo(const CellPosition& newPosition) const override;
+    virtual void ReadCardInputs(Grid* pGrid) override ;
+    virtual void Apply(Grid* pGrid, Player* pPlayer)override;
+    virtual ~Card_DIC();
 };

@@ -264,7 +264,19 @@ Card* Grid::GetPreviousCard(const CellPosition& pos) const
 	}
 	return NULL;
 }
+Player* Grid::GetPlayerAtCell(const CellPosition& pos) const
+{
+	if (!pos.IsValidCell())
+		return NULL;
 
+	for (int i = 0; i < MaxPlayerCount; i++)
+	{
+		if (!playerList[i]->isDead() &&
+			playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum())
+			return playerList[i];
+	}
+	return NULL;
+}
 
 Grid::~Grid()
 {
