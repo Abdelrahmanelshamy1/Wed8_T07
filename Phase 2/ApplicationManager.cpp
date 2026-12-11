@@ -6,6 +6,7 @@
 #include "SelectCardAction.h"
 #include "DeleteCardAction.h"
 #include "MoveCardAction.h"
+#include "ShuffleCardAction.h"
 #include "CopyCardAction.h"
 #include "PasteCardAction.h"
 #include "InputDiceAction.h"
@@ -14,6 +15,8 @@
 #include "NewGameAction.h"
 #include "SwitchToPlayModeAction.h"
 #include "SwitchToDesignModeAction.h"
+#include <cstdlib>
+#include <ctime>
 
 
 ///TODO: Add #include for all action types
@@ -24,6 +27,7 @@ ApplicationManager::ApplicationManager()
 	pOutput = new Output();
 	pInput = pOutput->CreateInput();
 	pGrid = new Grid(pInput, pOutput);
+	srand((unsigned int)time(NULL));
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -106,8 +110,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		pAct = new MoveCardAction(this);
 		break;
 	case SHUFFLE_CARD:
-		pOutput->PrintMessage("SHUFFLE_CARD: not implemented yet");
-		// pAct = new ShuffleCardAction(this);
+		pAct = new ShuffleCardAction(this);
 		break;
 	case SAVE_GRID:
 		pAct = new SaveGridAction(this);
