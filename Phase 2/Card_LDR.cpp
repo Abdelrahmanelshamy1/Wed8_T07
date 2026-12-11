@@ -4,6 +4,7 @@
 Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell position of the card
 {
 	cardCode = "LDR"; // set the inherited cardCode data member
+	rows = 1;
 }
 
 Card* Card_LDR::CloneTo(const CellPosition& newPosition) const
@@ -64,14 +65,13 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	CellPosition currentPos =
 		pPlayer->GetCell()->GetCellPosition();
 
-	int currentCellNum = currentPos.GetCellNum();
+	int newRow = currentPos.VCell() - rows;
+	if (newRow < 0)
+		newRow = 0;
 
-	int destinationCellNum =
-		currentCellNum + rows * NumHorizontalCells;
+	currentPos.SetVCell(newRow); // same column, new row
 
-	CellPosition destinationPos(destinationCellNum);
-
-	pGrid->UpdatePlayerCell(pPlayer, destinationPos);
+	pGrid->UpdatePlayerCell(pPlayer, currentPos);
 	// 2- Move the player up the number of "rows"
 	
 	///TODO: Complete the function as described in part 2

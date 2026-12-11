@@ -143,7 +143,10 @@ void Player::Reset(Grid* pGrid) {
 }
 
 
-
+int Player::GetJustRolledDiceNum() const
+{
+	return justRolledDiceNum;
+}
 void Player::AppendPlayerInfo(string & playersInfo) const
 {
 	playersInfo += "P" + to_string(playerNum) + "(" ;

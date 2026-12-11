@@ -83,7 +83,8 @@ public:
 
 	void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
 									    // We added this function once here because it is used many times by other classes
-
+	Card* GetNextCard(const CellPosition& pos) const;      // nearest card with a higher cell number, or NULL
+	Card* GetPreviousCard(const CellPosition& pos) const;  // nearest card with a lower cell number, or NULL
 	~Grid(); // A destructor for any needed deallcations
 };
 

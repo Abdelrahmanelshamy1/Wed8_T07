@@ -66,7 +66,8 @@ void Card::Save(ofstream& OutFile)
 	SaveExtras(OutFile);
 	OutFile << endl;
 }
-void Card::SaveExtras(ofstream& OutFile) {
+void Card::SaveExtras(ofstream& OutFile) 
+{
 
 }
 void Card::Load(ifstream& Infile)

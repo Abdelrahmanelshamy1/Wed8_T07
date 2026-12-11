@@ -243,6 +243,27 @@ void Grid::PrintErrorMessage(string msg)
 	pInput->GetPointClicked(x, y);
 	pOutput->ClearStatusBar();
 }
+Card* Grid::GetNextCard(const CellPosition& pos) const
+{
+	for (int i = pos.GetCellNum() + 1; i < NumHorizontalCells * NumVerticalCells; i++)
+	{
+		Card* pCard = GetCardAtCell(CellPosition::GetCellPositionFromNum(i));
+		if (pCard != NULL)
+			return pCard;
+	}
+	return NULL;
+}
+
+Card* Grid::GetPreviousCard(const CellPosition& pos) const
+{
+	for (int i = pos.GetCellNum() - 1; i >= 1; i--)
+	{
+		Card* pCard = GetCardAtCell(CellPosition::GetCellPositionFromNum(i));
+		if (pCard != NULL)
+			return pCard;
+	}
+	return NULL;
+}
 
 
 Grid::~Grid()
@@ -265,4 +286,5 @@ Grid::~Grid()
 	{
 		delete playerList[i];
 	}
+	
 }
