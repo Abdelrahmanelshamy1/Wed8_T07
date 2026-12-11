@@ -12,7 +12,7 @@
 #include "Card_DIC.h"
 #include "Card_ROK.h"
 
-AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
+AddCardAction::AddCardAction(ApplicationManager* pApp) : Action(pApp)
 {
 	// Initializes the pManager pointer of Action with the passed pointer
 }
@@ -21,51 +21,41 @@ AddCardAction::~AddCardAction()
 {
 }
 
-void AddCardAction::ReadActionParameters() 
+void AddCardAction::ReadActionParameters()
 {
-
-
-	///TODO: Make the needed validations on the read inputs below
-
-
 	// 1- Get a Pointer to the Input / Output Interfaces
-	Input * pInput = pManager->GetGrid()->GetInput();
-	Output * pOutput = pManager->GetGrid()->GetOutput();
-	
+	Input* pInput = pManager->GetGrid()->GetInput();
+	Output* pOutput = pManager->GetGrid()->GetOutput();
+
 	// 2- Read the "cardCode" parameter and set its data member
 	pOutput->PrintMessage("Enter the card code: ");
 	cardCode = pInput->GetString(pOutput); // Sets the cardCode data member with the entered
-	
+
 	// 3- Read the "cardPosition" parameter (its cell position) and set its data member
 	pOutput->PrintMessage("Click on card cell: ");
 	cardPosition = pInput->GetCellClicked(); // Sets the cardPosition data member with the entered
 
 	// Note: Reading the [ card inputs ] of this card type
 	//       will be done in Execute() after dynamically allocating the card-type object
-
 }
 
-void AddCardAction::Execute() 
+void AddCardAction::Execute()
 {
-
-	
-	///TODO: Make the needed validations on the read inputs below
-
-
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
-	ReadActionParameters(); 
+	ReadActionParameters();
 
 	Grid* pGrid = pManager->GetGrid();
-	
-	// 2- If condition on the "cardCode" and create the appropriate card object type
+
+	// 2- Validate the clicked cell (a click outside the grid gives an invalid cell)
 	if (!cardPosition.IsValidCell())
 	{
-		pGrid->PrintErrorMessage("Error: You must click on a cell inside the grid! Click to continue...");
+		pGrid->PrintErrorMessage("Error: You must click on a cell inside the grid! Click to continue ...");
+		return;
 	}
 
-	Card * pCard = NULL; // will point to the card object type
-	
-	
+	// 3- If condition on the "cardCode" and create the appropriate card object type
+	Card* pCard = NULL; // will point to the card object type
+
 	if (cardCode == "LDR")
 		pCard = new Card_LDR(cardPosition);
 	else if (cardCode == "SNK")
@@ -81,29 +71,36 @@ void AddCardAction::Execute()
 	else if (cardCode == "ROK")
 		pCard = new Card_ROK(cardPosition);
 
-
-	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
-	if (pCard)
+	// 4- If the card code is not one of the known codes, cancel the operation
+	if (pCard == NULL)
 	{
-		// A- We get a pointer to the Game from the ApplicationManager
-		Grid* pGrid = pManager->GetGrid();
-
-		// B- Make the "pCard" reads its own card inputs: ReadCardInputs(), 
-		//    It is virtual and depends on the card type
-		pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
-
-		// C- Add the card object to its Cell
-		bool added = pGrid->AddCardToCell(pCard);
-
-		// D- if the Card cannot be added in the Cell, Print the appropriate error message on statusbar
-		if (!added)
-		{
-			// Print an appropriate message
-			pGrid->PrintErrorMessage("Error: The card cannot be added to the cell! Click to continue ...");
-		}
-		
+		pGrid->PrintErrorMessage("Error: Invalid card code! Click to continue ...");
+		return;
 	}
 
-	// Here, the card is created and added to its Cell, so we finished executing the AddCardAction
+	// 5- The cell must be empty (checked before asking for the card inputs)
+	if (pGrid->GetCardAtCell(cardPosition) != NULL)
+	{
+		delete pCard; // the card was not added, so nothing else points to it
+		pGrid->PrintErrorMessage("Error: The cell already has a card! Click to continue ...");
+		return;
+	}
 
+	// 6- Check the card constraints for the clicked cell
+	if (!pCard->IsValidPosition(cardPosition))
+	{
+		delete pCard;
+		pGrid->PrintErrorMessage("Error: This card cannot be placed in this cell! Click to continue ...");
+		return;
+	}
+
+	// 7- Make the card read its own card inputs (depends on the card type)
+	pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
+
+	// 8- Add the card object to its Cell
+	if (!pGrid->AddCardToCell(pCard))
+	{
+		delete pCard;
+		pGrid->PrintErrorMessage("Error: The card cannot be added to the cell! Click to continue ...");
+	}
 }
