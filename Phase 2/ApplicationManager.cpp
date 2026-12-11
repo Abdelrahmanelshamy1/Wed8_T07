@@ -12,6 +12,8 @@
 #include "OpenGridAction.h"
 #include "NewGameAction.h"
 #include "SwitchToPlayModeAction.h"
+#include "SwitchToDesignModeAction.h"
+
 
 ///TODO: Add #include for all action types
 
@@ -83,7 +85,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case TO_DESIGN_MODE:
-		pOutput->CreateDesignModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
+		pAct = new SwitchToDesignModeAction(this);
 		break;
 	
 	//----------DESIGN MODE(OMAR)-----------------
