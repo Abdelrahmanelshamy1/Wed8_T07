@@ -3,7 +3,7 @@
 #include "NormalCard.h"
 #include "ChessCard.h"
 
-Player::Player(Cell * pCell, int playerNum) : lives(3), health(100), playerNum(playerNum)
+Player::Player(Cell * pCell, int playerNum) : playerNum(playerNum), lives(3), health(100), justRolledDiceNum(0), extraRoll(false), skipNextRoll(false)
 {
 	this->pCell = pCell;
 
@@ -184,6 +184,8 @@ void Player::Reset(Grid* pGrid) {
 	CellPosition pos(1);
 	pGrid->UpdatePlayerCell(this, pos);
 	this->justRolledDiceNum = 0;
+	extraRoll = false;
+	skipNextRoll = false;
 }
 
 
