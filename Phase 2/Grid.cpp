@@ -278,6 +278,18 @@ Player* Grid::GetPlayerAtCell(const CellPosition& pos) const
 	return NULL;
 }
 
+int Grid::GetPlayersAtCell(const CellPosition& pos, Player* found[]) const{
+	if (!pos.IsValidCell()) return 0;
+	int count = 0;
+	for (int i = 0; i < MaxPlayerCount ; i++) {
+		if (!playerList[i]->isDead() && playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum()) {
+			found[count] = playerList[i];
+			count++;
+		}
+	}
+	return count;
+}
+
 Grid::~Grid()
 {
 	delete pInput;
