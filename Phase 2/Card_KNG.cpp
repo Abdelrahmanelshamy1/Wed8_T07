@@ -35,5 +35,6 @@ void Card_KNG::Apply(Grid* pGrid, Player* pPlayer) {
 	}
 	HighlightRange(pGrid, false);
 	pGrid->GetOutput()->ClearStatusBar();
+	
 }
 

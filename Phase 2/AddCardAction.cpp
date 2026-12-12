@@ -11,6 +11,8 @@
 #include "Card_BNS.h"
 #include "Card_DIC.h"
 #include "Card_ROK.h"
+#include "Card_KNG.h"
+
 
 AddCardAction::AddCardAction(ApplicationManager* pApp) : Action(pApp)
 {
@@ -70,6 +72,12 @@ void AddCardAction::Execute()
 		pCard = new Card_DIC(cardPosition);
 	else if (cardCode == "ROK")
 		pCard = new Card_ROK(cardPosition);
+	else if (cardCode == "KNG")
+		pCard = new Card_KNG(cardPosition);
+	else if (cardCode == "CRD")
+		pCard = new Card_CRD(cardPosition);
+	else if (cardCode == "MOV")
+		pCard = new Card_MOV(cardPosition);
 
 	// 4- If the card code is not one of the known codes, cancel the operation
 	if (pCard == NULL)
@@ -102,5 +110,7 @@ void AddCardAction::Execute()
 	{
 		delete pCard;
 		pGrid->PrintErrorMessage("Error: The card cannot be added to the cell! Click to continue ...");
+		return;
 	}
+	pGrid->GetOutput()->PrintMessage("Card Added!");
 }
