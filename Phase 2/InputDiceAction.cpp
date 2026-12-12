@@ -27,11 +27,23 @@ void InputDiceAction::Execute() {
 		pGrid->GetOutput()->PrintMessage("Good Game! Click New Game To Play Again.");
 		return;
 	}
-	ReadActionParameters();
-	pGrid->GetCurrentPlayer()->Move(pGrid, diceValue);
-	pGrid->AdvanceCurrentPlayer();
-
-
+	Player* currPlayer = pGrid->GetCurrentPlayer();
+	if (currPlayer->ConsumeSkipNextRoll()) {
+		pGrid->GetOutput()->PrintMessage("Your next roll is skipped.");
+		pGrid->AdvanceCurrentPlayer();
+		return;
+	}
+	do {
+		ReadActionParameters();
+		currPlayer->Move(pGrid, diceValue);
+		if (pGrid->GetEndGame()) {
+			pGrid->GetOutput()->PrintMessage("Good Game! Click New Game To Play Again.");
+			break;
+		}
+	} while (currPlayer->ConsumeExtraRoll());
+	if (!pGrid->GetEndGame()) {
+		pGrid->AdvanceCurrentPlayer();
+	}
 }
 
 InputDiceAction::~InputDiceAction() {
