@@ -176,39 +176,15 @@ CellPosition Input::GetCellClicked() const
 	int x, y;
 	pWind->WaitMouseClick(x, y);	// Get the coordinates of the user click
 	CellPosition cellPos;	// Create a CellPosition object to be returned
+	
+
+	if (x >= 0 && x < UI.width &&
+		y >= UI.ToolBarHeight && y < UI.height - UI.StatusBarHeight &&
+		UI.CellWidth > 0 && UI.CellHeight > 0)
 	{
-		int x, y;
-		pWind->WaitMouseClick(x, y);
-		CellPosition cellPos;
-
-		if (x >= 0 && x < UI.width &&
-			y >= UI.ToolBarHeight && y < UI.height - UI.StatusBarHeight &&
-			UI.CellWidth > 0 && UI.CellHeight > 0)
-		{
-			cellPos.SetHCell(x / UI.CellWidth);
-			cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
-		}
-		return cellPos;
+		cellPos.SetHCell(x / UI.CellWidth);
+		cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
 	}
-
-	if (UI.InterfaceMode == MODE_DESIGN)
-	{
-		if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
-		{
-			///TODO: SetHCell and SetVCell of the object cellPost appropriately
-			//       using the coordinates x, y and the appropriate variables of the UI_Info Object (UI)
-
-			cellPos.SetHCell(x / UI.CellWidth); // Set the HCell of the cell position by dividing x coord of the point clicked by the cell width (integer division)
-			cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight); // Set the VCell of the cell position by dividing (y coord of the point clicked - toolbar height) by the cell height (integer division)
-
-		}
-		else
-		{
-			cellPos.SetHCell(-1); // Set the HCell and VCell of the cell position to -1 to indicate an invalid cell position
-			cellPos.SetVCell(-1);
-		}
-	}
-
 	return cellPos;
 }
 
