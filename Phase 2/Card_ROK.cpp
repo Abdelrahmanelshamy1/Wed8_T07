@@ -22,11 +22,11 @@ bool Card_ROK::IsInRange(const CellPosition& pos) const
 	CellPosition cardPos = GetPosition();
 
 	// The card's own cell is not part of its range
-	if (pos.GetVCell() == cardPos.GetVCell() && pos.GetHCell() == cardPos.GetHCell())
+	if (pos.VCell() == cardPos.VCell() && pos.HCell() == cardPos.HCell())
 		return false;
 
 	// A chess rook covers all cells in the same row and the same column
-	return pos.GetVCell() == cardPos.GetVCell() || pos.GetHCell() == cardPos.GetHCell();
+	return pos.VCell() == cardPos.VCell() || pos.HCell() == cardPos.HCell();
 }
 
 void Card_ROK::Apply(Grid* pGrid, Player* pPlayer)

@@ -144,7 +144,10 @@
     <ClCompile Include="Card_ROK.cpp" />
     <ClCompile Include="Card_SNK.cpp" />
     <ClCompile Include="Cell.cpp" />
-    <ClCompile Include="CellPosition.cpp" />
+    <ClCompile Include="CellPosition.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="ChessCard.cpp" />
     <ClCompile Include="CMUgraphicsLib\auxil.cpp" />
     <ClCompile Include="CMUgraphicsLib\CMUgraphics.cpp" />
