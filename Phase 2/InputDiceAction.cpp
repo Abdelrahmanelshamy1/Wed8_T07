@@ -37,7 +37,6 @@ void InputDiceAction::Execute() {
 		ReadActionParameters();
 		currPlayer->Move(pGrid, diceValue);
 		if (pGrid->GetEndGame()) {
-			pGrid->GetOutput()->PrintMessage("Good Game! Click New Game To Play Again.");
 			break;
 		}
 	} while (currPlayer->ConsumeExtraRoll());

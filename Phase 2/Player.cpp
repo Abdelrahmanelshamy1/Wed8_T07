@@ -134,7 +134,9 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		return;
 	}
 	else if (newCellNum == 100) {
+		ClearDrawing(pGrid->GetOutput());
 		pGrid->SetWinner(this);
+		pGrid->GetOutput()->PrintMessage("Game over! Player " + to_string(playerNum) + " won. Click New Game to play again.");
 		pGrid->SetEndGame(true);
 	}
 	else {
