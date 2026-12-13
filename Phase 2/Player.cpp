@@ -33,6 +33,11 @@ int Player::GetLives() const
 {
 	return lives;
 }
+
+int Player::GetPlayerNum() const { 
+	return playerNum; 
+}
+
 void Player::SetHealth(int health)
 {
 	if (health < 0) health = 0;
@@ -142,11 +147,6 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	else {
 		position.AddCellNum(diceNumber);
 		pGrid->UpdatePlayerCell(this, position);
-		Player* pOnCell = pGrid->GetOtherPlayerAtCell(position, this);
-		if (pOnCell != NULL) {
-			pOnCell->Kill(pGrid);
-			pGrid->GetOutput()->PrintMessage("P" + to_string(pOnCell->playerNum) + " was killed by collision!");
-		}
 		Card* pCard = pCell->GetCard();
 		if (pCard != NULL) {
 			pCard->Apply(pGrid, this);

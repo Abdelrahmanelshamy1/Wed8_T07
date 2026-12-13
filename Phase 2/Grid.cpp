@@ -79,6 +79,15 @@ void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 
 	// Draw the player's circle on the new cell position
 	player->Draw(pOutput);
+	if (newPosition.GetCellNum() != 1)
+	{
+		Player* pOther = GetOtherPlayerAtCell(newPosition, player);
+		if (pOther != NULL)
+		{
+			pOther->Kill(this);
+			pOutput->PrintMessage("P" + to_string(pOther->GetPlayerNum()) + " was killed by collision!");
+		}
+	}
 }
 
 

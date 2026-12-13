@@ -37,7 +37,7 @@ public:
 	int GetJustRolledDiceNum() const;
 
 	///TODO: You can add setters and getters for data members here (if needed)
-
+	int GetPlayerNum() const;
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOutput) const;			// Draws the Player's Circle on its current cell
