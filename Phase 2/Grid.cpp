@@ -263,7 +263,8 @@ void Grid::UpdateInterface() const
 			if (i < MaxPlayerCount-1) // except the last player
 				playersInfo += ", ";
 		}
-		playersInfo += " | Curr = " + to_string(currPlayerNumber);
+		string colorNames[MaxPlayerCount] = { "Gold", "Blue", "White", "Red" };
+		playersInfo += " | Turn: P" + to_string(currPlayerNumber) + " (" + colorNames[currPlayerNumber] + ")";
 
 		pOutput->PrintPlayersInfo(playersInfo);
 
