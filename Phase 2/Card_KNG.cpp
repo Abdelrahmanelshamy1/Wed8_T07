@@ -25,16 +25,23 @@ void Card_KNG::Apply(Grid* pGrid, Player* pPlayer) {
 	pGrid->PrintErrorMessage("You have reached a KNG card. Click to continue...");
 	HighlightRange(pGrid, true);
 	pGrid->PrintErrorMessage("King range highlighted. Players in range will be killed. Click to apply.");
+	string killedList = "";
 	for (int i = 1; i <= NumVerticalCells * NumHorizontalCells; i++) {
 		CellPosition testpos(i);
 		if (IsInRange(testpos)) {
 			Player* found[MaxPlayerCount];
 			int n = pGrid->GetPlayersAtCell(testpos, found);
-			for (int j = 0; j < n; j++) found[j]->Kill(pGrid);
+			for (int j = 0; j < n; j++) {
+				found[j]->Kill(pGrid);
+				killedList += " P" + to_string(found[j]->GetPlayerNum());
+			} 
 		}
 	}
 	HighlightRange(pGrid, false);
-	pGrid->GetOutput()->ClearStatusBar();
+	if (killedList == "")
+		pGrid->GetOutput()->PrintMessage("King: no player was in range.");
+	else
+		pGrid->GetOutput()->PrintMessage("King killed:" + killedList);
 	
 }
 

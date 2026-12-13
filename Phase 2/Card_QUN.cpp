@@ -28,6 +28,7 @@ void Card_QUN::Apply(Grid* pGrid, Player* pPlayer) {
 	pGrid->PrintErrorMessage("You have reached a QUN card. Click to continue...");
 	HighlightRange(pGrid, true);
 	pGrid->PrintErrorMessage("Queen range highlighted. Players in range lose 25 health. Click to apply.");
+	string hitList = "";
 	for (int i = 1; i <= NumVerticalCells * NumHorizontalCells; i++) {
 		CellPosition testpos(i);
 		if (IsInRange(testpos)) {
@@ -37,15 +38,20 @@ void Card_QUN::Apply(Grid* pGrid, Player* pPlayer) {
 				int damagedHealth = found[j]->GetHealth() - 25;
 				if (damagedHealth <= 0) {
 					found[j]->Kill(pGrid);
+					hitList += " P" + to_string(found[j]->GetPlayerNum()) + "(killed)";
 				}
 				else {
 					found[j]->SetHealth(damagedHealth);
+					hitList += " P" + to_string(found[j]->GetPlayerNum()) + "(-25)";
 				}
 			}
 		}
 	}
 	HighlightRange(pGrid, false);
-	pGrid->GetOutput()->ClearStatusBar();
+	if (hitList == "")
+		pGrid->GetOutput()->PrintMessage("Queen: no player was in range.");
+	else
+		pGrid->GetOutput()->PrintMessage("Queen hit:" + hitList);
 }
 
 Card_QUN::~Card_QUN() {
