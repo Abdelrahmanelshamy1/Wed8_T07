@@ -29,6 +29,7 @@ class Grid
 
 	Card* selectCard;
 	bool endGame;	       // A boolean indicating if the Game is ended or not (a player reaches the end cell of the grid or not)
+	Player* Winner;
 
 public:
 
@@ -51,10 +52,11 @@ public:
 
 	Input * GetInput() const;	// Gets a Pointer to the Input
 	Output * GetOutput() const; // Gets a Pointer to the Output 
+	Player* GetWinner() const;
 
 	void SetClipboard(Card * card);  // A setter to be used in copy/cut (in order NOT to break class responsibilities)
 	Card * GetClipboard() const; // A getter to be used in paste (in order NOT to break class responsibilities)
-
+	void SetWinner(Player* pWinner);
 	void SetSelectedCard(Card* pCard);
 	Card* GetSelectedCard() const;
 	Card* GetCardAtCell(const CellPosition& pos) const;

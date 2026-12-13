@@ -30,6 +30,7 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 	selectCard = NULL;
 
 	// Initialize endGame with false
+	Winner = NULL;
 	endGame = false;
 }
 
@@ -119,18 +120,21 @@ void Grid::SetSelectedCard(Card* pCard)
 		cellList[newPos.VCell()][newPos.HCell()]->SetHighlight(true);
 	}
 }
-	Card* Grid::GetSelectedCard() const
-	{
-		return selectCard;
-	}
-	Card* Grid::GetCardAtCell(const CellPosition& pos)const
-	{
-		if (!pos.IsValidCell())
-		{
-			return NULL;
-		}
-		return cellList[pos.VCell()][pos.HCell()]->GetCard();
+
+Card* Grid::GetSelectedCard() const
+{
+	return selectCard;
 }
+
+Card* Grid::GetCardAtCell(const CellPosition& pos)const
+{
+	if (!pos.IsValidCell())
+	{
+		return NULL;
+	}
+	return cellList[pos.VCell()][pos.HCell()]->GetCard();
+}
+
 void Grid::SetEndGame(bool endGame)
 {
 	this->endGame = endGame;
@@ -182,6 +186,7 @@ void Grid::ResetGame() {
 		playerList[i]->Reset(this);
 	}
 	currPlayerNumber = 0;
+	Winner = NULL;
 	endGame = false;
 }
 
@@ -192,6 +197,14 @@ void Grid::ResetGame() {
 Player * Grid::GetCurrentPlayer() const
 {
 	return playerList[currPlayerNumber];
+}
+
+Player* Grid::GetWinner() const {
+	return Winner;
+}
+
+void Grid::SetWinner(Player* pWinner) {
+	Winner = pWinner;
 }
 
 // ========= User Interface Functions =========
