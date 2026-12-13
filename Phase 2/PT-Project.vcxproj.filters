@@ -191,6 +191,18 @@
     <ClCompile Include="SelectCardAction.cpp" />
     <ClCompile Include="InputDiceAction.cpp" />
     <ClCompile Include="NewGameAction.cpp" />
+    <ClCompile Include="Card_KNG.cpp" />
+    <ClCompile Include="Card_ROK.cpp" />
+    <ClCompile Include="CopyCardAction.cpp" />
+    <ClCompile Include="DeleteCardAction.cpp" />
+    <ClCompile Include="MoveCardAction.cpp" />
+    <ClCompile Include="OpenGridAction.cpp" />
+    <ClCompile Include="PasteCardAction.cpp" />
+    <ClCompile Include="SaveGridAction.cpp" />
+    <ClCompile Include="ShuffleCardAction.cpp" />
+    <ClCompile Include="SwitchToDesignModeAction.cpp" />
+    <ClCompile Include="SwitchToPlayModeAction.cpp" />
+    <ClCompile Include="Card_QUN.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -310,6 +322,18 @@
     <ClInclude Include="SelectCardAction.h" />
     <ClInclude Include="InputDiceAction.h" />
     <ClInclude Include="NewGameAction.h" />
+    <ClInclude Include="Card_KNG.h" />
+    <ClInclude Include="Card_ROK.h" />
+    <ClInclude Include="CopyCardAction.h" />
+    <ClInclude Include="DeleteCardAction.h" />
+    <ClInclude Include="MoveCardAction.h" />
+    <ClInclude Include="OpenGridAction.h" />
+    <ClInclude Include="PasteCardAction.h" />
+    <ClInclude Include="SaveGridAction.h" />
+    <ClInclude Include="ShuffleCardAction.h" />
+    <ClInclude Include="SwitchToDesignModeAction.h" />
+    <ClInclude Include="SwitchToPlayModeAction.h" />
+    <ClInclude Include="Card_QUN.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

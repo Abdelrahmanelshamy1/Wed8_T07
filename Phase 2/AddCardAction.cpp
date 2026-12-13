@@ -12,6 +12,7 @@
 #include "Card_DIC.h"
 #include "Card_ROK.h"
 #include "Card_KNG.h"
+#include "Card_QUN.h"
 
 
 AddCardAction::AddCardAction(ApplicationManager* pApp) : Action(pApp)
@@ -74,6 +75,8 @@ void AddCardAction::Execute()
 		pCard = new Card_ROK(cardPosition);
 	else if (cardCode == "KNG")
 		pCard = new Card_KNG(cardPosition);
+	else if (cardCode == "QUN")
+		pCard = new Card_QUN(cardPosition);
 	else if (cardCode == "CRD")
 		pCard = new Card_CRD(cardPosition);
 	else if (cardCode == "MOV")
