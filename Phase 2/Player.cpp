@@ -147,9 +147,11 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	else {
 		position.AddCellNum(diceNumber);
 		pGrid->UpdatePlayerCell(this, position);
+		CheckCollision(pGrid);
 		Card* pCard = pCell->GetCard();
 		if (pCard != NULL) {
 			pCard->Apply(pGrid, this);
+			CheckCollision(pGrid);
 		}
 	}
 	
@@ -205,3 +207,17 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(lives) + ")";
 }
 
+void Player::CheckCollision(Grid* pGrid)
+{
+	if (pGrid->GetEndGame())
+		return;
+	CellPosition myPos = pCell->GetCellPosition();
+	if (myPos.GetCellNum() == 1)
+		return;
+	Player* pOther = pGrid->GetOtherPlayerAtCell(myPos, this);
+	if (pOther != NULL)
+	{
+		pOther->Kill(pGrid);
+		pGrid->PrintErrorMessage("P" + to_string(pOther->GetPlayerNum()) + " was killed by collision! Click to continue...");
+	}
+}

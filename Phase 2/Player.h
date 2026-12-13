@@ -50,6 +50,8 @@ public:
 	                                            // and Applies the card's effect (if any) of the destination cell 
 	void Kill(Grid* pGrid);
 
+	void CheckCollision(Grid* pGrid);
+
 	bool isDead() const;
 	
 	void Reset(Grid* pGrid);
