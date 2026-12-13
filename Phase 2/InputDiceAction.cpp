@@ -43,6 +43,7 @@ void InputDiceAction::Execute() {
 	if (!pGrid->GetEndGame()) {
 		pGrid->AdvanceCurrentPlayer();
 	}
+	
 }
 
 InputDiceAction::~InputDiceAction() {

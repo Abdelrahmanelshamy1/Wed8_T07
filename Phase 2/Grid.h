@@ -73,6 +73,7 @@ public:
 	int GetPlayersAtCell(const CellPosition& pos, Player* found[]) const;
 	int CountKings() const;
 	void ResetGame();
+
 	// ========= Other Getters =========
 	
 	Player * GetCurrentPlayer() const;	// Gets a Pointer to the Current Player	                                    

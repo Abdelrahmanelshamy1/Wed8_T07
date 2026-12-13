@@ -85,7 +85,7 @@ void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 		if (pOther != NULL)
 		{
 			pOther->Kill(this);
-			pOutput->PrintMessage("P" + to_string(pOther->GetPlayerNum()) + " was killed by collision!");
+			PrintErrorMessage("P" + to_string(pOther->GetPlayerNum()) + " was killed by collision! Click to continue...");
 		}
 	}
 }

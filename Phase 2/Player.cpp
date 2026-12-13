@@ -172,7 +172,13 @@ void Player::Kill(Grid* pGrid) {
 		return;
 	}
 	lives--;
-	health = 100;
+	if (lives == 0) {
+		health = 0;
+	}
+	else {
+		health = 100;
+	}
+	
 	CellPosition pos(1);
 	pGrid->UpdatePlayerCell(this, pos);
 }
