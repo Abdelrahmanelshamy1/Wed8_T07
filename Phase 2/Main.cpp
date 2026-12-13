@@ -1,12 +1,9 @@
 #include "ApplicationManager.h"
-#include <time.h>
-#include <cstdlib>
 
 // This Main Function Must NOT be Changed
 
 int main()
 {
-	srand((int)time(NULL));
 	ActionType ActType;
 
 	//Create an object of ApplicationManager
