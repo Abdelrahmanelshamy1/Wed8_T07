@@ -42,6 +42,7 @@ void RollDiceAction::Execute()
 	do {
 		int diceNumber = 1 + rand() % 6;// from 1 to 6 --> should change seed
 
+		pGrid->GetOutput()->PrintMessage("P" + to_string(currentPlayer->GetPlayerNum()) + " rolled " + to_string(diceNumber) + ".");
 		// 3- Get the "current" player from pGrid
 		currentPlayer->Move(pGrid, diceNumber);
 
