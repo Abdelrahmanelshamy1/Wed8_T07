@@ -44,6 +44,12 @@ void PasteCardAction::Execute()
         return;
     }
 
+    if (originalCard->GetCardCode() == "KNG" && pGrid->CountKings() >= 2)
+    {
+        pGrid->PrintErrorMessage("Error: The grid cannot have more than two kings!");
+        return;
+    }
+
     Card* copiedCard = originalCard->CloneTo(pastePosition);
 
     if (!pGrid->AddCardToCell(copiedCard))

@@ -207,6 +207,21 @@ void Grid::SetWinner(Player* pWinner) {
 	Winner = pWinner;
 }
 
+int Grid::CountKings() const
+{
+	int count = 0;
+	for (int i = 0; i < NumVerticalCells; i++)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			Card* pCard = cellList[i][j]->GetCard();
+			if (pCard != NULL && pCard->GetCardCode() == "KNG")
+				count++;
+		}
+	}
+	return count;
+}
+
 // ========= User Interface Functions =========
 
 

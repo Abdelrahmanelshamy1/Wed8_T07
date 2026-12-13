@@ -27,7 +27,7 @@ bool Card_QUN::IsInRange(const CellPosition& pos) const {
 void Card_QUN::Apply(Grid* pGrid, Player* pPlayer) {
 	pGrid->PrintErrorMessage("You have reached a QUN card. Click to continue...");
 	HighlightRange(pGrid, true);
-	pGrid->PrintErrorMessage("Queen range highlighted. players in range lose 25 health. Click to apply.");
+	pGrid->PrintErrorMessage("Queen range highlighted. Players in range lose 25 health. Click to apply.");
 	for (int i = 1; i <= NumVerticalCells * NumHorizontalCells; i++) {
 		CellPosition testpos(i);
 		if (IsInRange(testpos)) {

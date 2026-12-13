@@ -105,6 +105,13 @@ void AddCardAction::Execute()
 		return;
 	}
 
+	if (pCard->GetCardCode() == "KNG" && pGrid->CountKings() >= 2)
+	{
+		delete pCard;
+		pGrid->PrintErrorMessage("Error: The grid cannot have more than two kings! Click to continue ...");
+		return;
+	}
+
 	// 7- Make the card read its own card inputs (depends on the card type)
 	pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
 
