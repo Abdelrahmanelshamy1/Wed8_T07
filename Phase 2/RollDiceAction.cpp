@@ -25,7 +25,7 @@ void RollDiceAction::Execute()
 	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
 	Grid* pGrid = pManager->GetGrid();
 	if (pGrid->GetEndGame()) {
-		pGrid->GetOutput()->PrintMessage("Good Game! Click New Game To Play Again.");
+		pGrid->GetOutput()->PrintMessage("Game over! Player " + to_string(pGrid->GetWinner()->GetPlayerNum()) + " won. Click New Game to play again.");
 		return;
 	}
 	// -- If not ended, do the following --:
