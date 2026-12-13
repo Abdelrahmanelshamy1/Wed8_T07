@@ -24,7 +24,7 @@ bool Card_KNG::IsInRange(const CellPosition& pos) const  {
 void Card_KNG::Apply(Grid* pGrid, Player* pPlayer) {
 	pGrid->PrintErrorMessage("You have reached a KNG card. Click to continue...");
 	HighlightRange(pGrid, true);
-	WaitForClickInRange(pGrid);
+	pGrid->PrintErrorMessage("King range highlighted. Players in range will be killed. Click to apply.");
 	for (int i = 1; i <= NumVerticalCells * NumHorizontalCells; i++) {
 		CellPosition testpos(i);
 		if (IsInRange(testpos)) {
