@@ -20,6 +20,6 @@ void CopyCardAction::Execute()
 		pGrid->PrintErrorMessage("Error: select a card before copying!");
 		return;
 	}
-	pGrid->SetClipboard(pCard);
+	pGrid->SetClipboard(pCard->CloneTo(pCard->GetPosition()));	
 	pGrid->GetOutput()->PrintMessage("Card copied. Choose Paste.");
 }

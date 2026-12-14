@@ -99,6 +99,8 @@ Output * Grid::GetOutput() const
 void Grid::SetClipboard(Card * pCard) // to be used in copy/cut
 {
 	// you may update slightly in implementation if you want (but without breaking responsibilities)
+	if (clipboard != NULL && clipboard != pCard)
+		delete clipboard;
 	clipboard = pCard;
 }
 
@@ -324,6 +326,7 @@ Grid::~Grid()
 {
 	delete pInput;
 	delete pOutput;
+	delete clipboard;
 
 	// Deallocate the Cell Card of the cellList
 	for (int i = NumVerticalCells-1; i >= 0 ; i--) 
