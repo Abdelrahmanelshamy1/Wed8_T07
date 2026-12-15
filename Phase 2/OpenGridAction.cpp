@@ -7,6 +7,14 @@
 #include "Card_LDR.h"
 #include "Card_SNK.h"
 #include "Card_CEL.h"
+#include "Card_CRD.h"
+#include "Card_MOV.h"
+#include "Card_DIC.h"
+#include "Card_BNS.h"
+#include "Card_KNG.h"
+#include "Card_QUN.h"
+#include "Card_ROK.h"
+#include "Card_NYT.h"
 #include <fstream>
 
 OpenGridAction::OpenGridAction(ApplicationManager* pApp)
@@ -102,6 +110,29 @@ void OpenGridAction::Execute()
             pCard = new Card_SNK(pos);
         else if (code == "CEL")
             pCard = new Card_CEL(pos);
+        else if (code == "CRD")
+            pCard = new Card_CRD(pos);
+        else if (code == "MOV")
+            pCard = new Card_MOV(pos);
+        else if (code == "DIC")
+            pCard = new Card_DIC(pos);
+        else if (code == "BNS")
+            pCard = new Card_BNS(pos);
+        else if (code == "KNG")
+        {
+            if (pGrid->CountKings() >= 2)
+            {
+                getline(inFile, code);
+                continue;
+            }
+            pCard = new Card_KNG(pos);
+        }
+        else if (code == "QUN")
+            pCard = new Card_QUN(pos);
+        else if (code == "ROK")
+            pCard = new Card_ROK(pos);
+        else if (code == "NYT")
+            pCard = new Card_NYT(pos);
 
         if (pCard == NULL)
         {
