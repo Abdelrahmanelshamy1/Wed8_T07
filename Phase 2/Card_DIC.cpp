@@ -3,6 +3,7 @@
 #include "Player.h"
 #include "Input.h"
 #include "Output.h"
+#include <fstream>
 
 Card_DIC::Card_DIC(const CellPosition& pos) : NormalCard(pos)
 {
@@ -51,4 +52,17 @@ Card* Card_DIC::CloneTo(const CellPosition& newPosition) const
     Card_DIC* copy = new Card_DIC(*this);
     copy->position = newPosition;
     return copy;
+}
+
+void Card_DIC::SaveExtras(ofstream& OutFile)
+{
+    OutFile << " " << (extraRoll ? 1 : 0);
+}
+
+void Card_DIC::Load(ifstream& Infile)
+{
+    Card::Load(Infile);
+    int e;
+    Infile >> e;
+    extraRoll = (e == 1);
 }

@@ -10,6 +10,7 @@ Card_SNK::Card_SNK(const CellPosition& pos)
     : NormalCard(pos)
 {
     cardCode = "SNK";
+    rows = 1;
 }
 
 Card* Card_SNK::CloneTo(const CellPosition& newPosition) const
@@ -50,14 +51,12 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
     CellPosition currentPos =
         pPlayer->GetCell()->GetCellPosition();
 
-    int currentCellNum = currentPos.GetCellNum();
+    int newRow = currentPos.VCell() + rows;
+    if (newRow > NumVerticalCells - 1)
+        newRow = NumVerticalCells - 1; 
 
-    int destinationCellNum =
-        currentCellNum - rows * NumHorizontalCells;
-
-    CellPosition destinationPos(destinationCellNum);
-
-    pGrid->UpdatePlayerCell(pPlayer, destinationPos);
+    currentPos.SetVCell(newRow);
+    pGrid->UpdatePlayerCell(pPlayer, currentPos);
 }
 void Card_SNK::SaveExtras(ofstream& OutFile)
 {
@@ -67,4 +66,11 @@ void Card_SNK::Load(ifstream& Infile)
 {
     Card::Load(Infile);
     Infile >> rows;
+}
+
+bool Card_SNK::IsValidPosition(const CellPosition& pos) const
+{
+    if (!Card::IsValidPosition(pos))
+        return false;
+    return pos.VCell() != NumVerticalCells - 1;
 }

@@ -17,6 +17,8 @@ public:
 
     virtual Card* CloneTo(const CellPosition& newPosition) const;
 
+    virtual bool IsValidPosition(const CellPosition& pos) const override;
+
     virtual void SaveExtras(ofstream& OutFile);
 
     virtual void Load(ifstream& Infile);

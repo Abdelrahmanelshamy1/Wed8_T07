@@ -4,6 +4,7 @@
 #include "Player.h"
 #include "Input.h"
 #include "Output.h"
+#include <fstream>
 
 Card_BNS::Card_BNS(const CellPosition& pos) : NormalCard(pos)
 {
@@ -69,4 +70,17 @@ Card* Card_BNS::CloneTo(const CellPosition& newPosition) const
     Card_BNS* copy = new Card_BNS(*this);
     copy->position = newPosition;
     return copy;
+}
+
+void Card_BNS::SaveExtras(ofstream& OutFile)
+{
+    OutFile << " " << (givesLives ? 1 : 0) << " " << amount;
+}
+
+void Card_BNS::Load(ifstream& Infile)
+{
+    Card::Load(Infile);
+    int l;
+    Infile >> l >> amount;
+    givesLives = (l == 1);
 }

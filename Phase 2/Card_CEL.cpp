@@ -6,6 +6,7 @@
 #include "Output.h"
 #include <fstream>
 
+
 Card_CEL::Card_CEL(const CellPosition& pos)
     : NormalCard(pos)
 {
@@ -35,14 +36,14 @@ void Card_CEL::ReadCardInputs(Grid* pGrid)
     {
         dest = pInput->GetCellClicked();
 
-        if (dest.GetCellNum() == position.GetCellNum())
+        if (!dest.IsValidCell() || dest.GetCellNum() == position.GetCellNum())
         {
             pOutput->PrintMessage(
-                "Destination cannot be the same cell. Click another cell."
+                "Invalid destination. Click another cell inside the grid."
             );
         }
 
-    } while (dest.GetCellNum() == position.GetCellNum());
+    } while (!dest.IsValidCell() || dest.GetCellNum() == position.GetCellNum());
 
     destinationCell = dest;
 

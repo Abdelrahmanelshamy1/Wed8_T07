@@ -12,5 +12,7 @@ public:
     virtual void ReadCardInputs(Grid* pGrid);
     virtual void Apply(Grid* pGrid, Player* pPlayer);
     virtual Card* CloneTo(const CellPosition& newPosition) const override;
+    virtual void SaveExtras(ofstream& OutFile) override;
+    virtual void Load(ifstream& Infile) override;
     virtual ~Card_BNS();
 };

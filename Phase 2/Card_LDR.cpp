@@ -87,3 +87,10 @@ void Card_LDR::Load(ifstream& Infile)
 	Card::Load(Infile);
 	Infile >> rows;
 }
+
+bool Card_LDR::IsValidPosition(const CellPosition& pos) const
+{
+	if (!Card::IsValidPosition(pos))
+		return false;
+	return pos.VCell() != 0;
+}
