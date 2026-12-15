@@ -3,24 +3,22 @@
 #include "ApplicationManager.h"
 #include "Cell.h"
 
-// Base class for all possible actions/operations (actions are icons of the "toolbar")
 class Action
 {
 protected:
 
-	ApplicationManager *pManager;	// Actions needs ApplicationManager to do their job
+	ApplicationManager *pManager;	
 
 public:
 
-	Action(ApplicationManager *pApp);  // Constructor
+	Action(ApplicationManager *pApp);
 
-	// ============ Virtual Functions ============
 
-	virtual void ReadActionParameters() = 0; // Reads parameters required for action to execute 
-	                                         // (code depends on action type so virtual)
+	virtual void ReadActionParameters() = 0;
+	                                         
 
-	virtual void Execute() = 0;  // Executes action (code depends on action type so virtual)
+	virtual void Execute() = 0;  
 
-	virtual ~Action();  // Virtual Destructor
+	virtual ~Action(); 
 };
 

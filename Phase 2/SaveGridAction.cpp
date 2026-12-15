@@ -47,10 +47,6 @@ void SaveGridAction::Execute()
 
     outFile << pGrid->CountCards() << endl;
     pGrid->SaveAll(outFile);
-
     outFile.close();
-
-    outFile.close();
-
     pGrid->GetOutput()->PrintMessage("Grid saved.");
 }

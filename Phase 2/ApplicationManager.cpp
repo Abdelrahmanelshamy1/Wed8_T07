@@ -19,27 +19,21 @@
 #include <ctime>
 
 
-///TODO: Add #include for all action types
 
 ApplicationManager::ApplicationManager()
 {
-	// Create Input, output and Grid
 	pOutput = new Output();
 	pInput = pOutput->CreateInput();
 	pGrid = new Grid(pInput, pOutput);
 	srand((unsigned int)time(NULL));
 }
 
-////////////////////////////////////////////////////////////////////////////////////
 
 ApplicationManager::~ApplicationManager()
 {
 	delete pGrid;
 }
 
-//==================================================================================//
-//								Interface Management Functions						//
-//==================================================================================//
 
 Grid * ApplicationManager::GetGrid() const
 {
@@ -51,30 +45,22 @@ void ApplicationManager::UpdateInterface() const
 	pGrid->UpdateInterface();
 }
 
-//==================================================================================//
-//								Actions Related Functions							//
-//==================================================================================//
 
 ActionType ApplicationManager::GetUserAction() const
 {
-	// Ask the input to get the action from the user.
 	return pInput->GetUserAction();
 }
 
-////////////////////////////////////////////////////////////////////////////////////
 
-// Creates an action and executes it
 void ApplicationManager::ExecuteAction(ActionType ActType) 
 {
 	pOutput->ClearStatusBar();
 	Action* pAct = NULL;
 
-	// According to Action Type, create the corresponding action object
 	switch (ActType)
 	{
 
 	case ADD_CARD:
-		// create an object of AddCardAction here
 		pAct = new AddCardAction(this);
 		break;
 
@@ -86,7 +72,6 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case ROLL_DICE:
-		// create an object of RollDiceAction here
 		pAct = new RollDiceAction(this);
 		break;
 
@@ -94,7 +79,6 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		pAct = new SwitchToDesignModeAction(this);
 		break;
 	
-	//----------DESIGN MODE(OMAR)-----------------
 	case SELECT_CARD:
 		pAct = new SelectCardAction(this);
 		break;
@@ -119,8 +103,6 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	case OPEN_GRID:
 		pAct = new OpenGridAction(this);
 		break;
-
-		//------PLAY MODE(ABDO)---------
 	case INPUT_DICE_VALUE:
 		pAct = new InputDiceAction(this);
 		break;
@@ -130,15 +112,14 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 
-	case STATUS:	// a click on the status bar ==> no action
+	case STATUS:
 		return;
 	}
 
-	// Execute the created action
 	if(pAct != NULL)
 	{
-		pAct->Execute(); // Execute
-		delete pAct;	 // Action is not needed any more after executing ==> delete it
+		pAct->Execute(); 
+		delete pAct;
 		pAct = NULL;
 	}
 }

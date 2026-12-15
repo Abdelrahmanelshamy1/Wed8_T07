@@ -249,7 +249,6 @@
     <ClInclude Include="DEFS.h" />
     <ClInclude Include="DeleteCardAction.h" />
     <ClInclude Include="Grid.h" />
-    <ClInclude Include="Header.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="InputDiceAction.h" />
     <ClInclude Include="MoveCardAction.h" />

@@ -6,21 +6,15 @@
 
 Cell::Cell(const CellPosition & pos) : position(pos)
 {
-	// initializes the data members (position & pCard)
 	pCard = NULL;
 	highlighted = false;
 }
 
 Cell::Cell(int v, int h) : position(v, h)
 {
-	// initializes the data members (position & pCard)
 	pCard = NULL;
 	highlighted = false;
 }
-
-
-// ======= Setters and Getters Functions ======= 
-
 
 CellPosition Cell::GetCellPosition() const
 {
@@ -29,8 +23,8 @@ CellPosition Cell::GetCellPosition() const
 
 bool Cell::SetCard(Card * pGObj)
 {
-	if (pGObj!= NULL && pCard != NULL) // already contains one
-		return false; // do NOT add it and return false
+	if (pGObj!= NULL && pCard != NULL) 
+		return false; 
 
 	pCard = pGObj;
 	return true;
@@ -45,15 +39,13 @@ void Cell::SetHighlight(bool isHighlighted)
 	highlighted = isHighlighted;
 }
 
-// ======= Drawing Functions ======= 
 
 void Cell::Draw(Output* pOutput) const
 {
-	// Checks if there is a Card on the cell
-	if (GetCard()) // Means if not NULL
-		pCard->Draw(pOutput, highlighted); // Draw the cell with a card then
+	if (GetCard()) 
+		pCard->Draw(pOutput, highlighted); 
 
-	else // If Card pointer is NULL (no card)
-		pOutput->DrawCell(position, "", highlighted); // draw empty cell (no card -1)
+	else 
+		pOutput->DrawCell(position, "", highlighted);
 }
 

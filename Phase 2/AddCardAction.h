@@ -4,22 +4,18 @@
 
 class AddCardAction : public Action
 {
-	// [Action Parameters]
-	string cardCode;           // 1- the card code
-	CellPosition cardPosition; // 2- cell position of the card
 
-	// Note: These parameters should be read in ReadActionParameters()
+	string cardCode;   
+	CellPosition cardPosition; 
+
 	
 public:
-	AddCardAction(ApplicationManager *pApp); // A Constructor
+	AddCardAction(ApplicationManager *pApp); 
 		
-	virtual void ReadActionParameters(); // Reads AddCardAction action parameters (cardNumber, cardPosition)
+	virtual void ReadActionParameters(); 
 	
-	virtual void Execute(); // Creates a new card object of the specific card type
-	                        // and reads the card inputs of this card type (if any)
-						    // to set the new card's data members
-	                        // then adds this card object to its cell object
+	virtual void Execute();
 	
-	virtual ~AddCardAction(); // A Virtual Destructor
+	virtual ~AddCardAction();
 };
 

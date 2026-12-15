@@ -318,7 +318,6 @@
     <ClInclude Include="Card_MOV.h" />
     <ClInclude Include="Card_NYT.h" />
     <ClInclude Include="Card_SNK.h" />
-    <ClInclude Include="Header.h" />
     <ClInclude Include="SelectCardAction.h" />
     <ClInclude Include="InputDiceAction.h" />
     <ClInclude Include="NewGameAction.h" />

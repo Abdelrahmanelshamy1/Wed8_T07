@@ -5,9 +5,9 @@ using namespace std;
 
 int Card::nextID = 0;
 
-Card::Card(const CellPosition & pos) // sets the cell position of the Card
+Card::Card(const CellPosition & pos)
 {
-	position = pos; // Sets Position
+	position = pos;
 	nextID += 1;
 	cardID = nextID;
 
@@ -27,7 +27,6 @@ CellPosition Card::GetPosition() const
 
 void Card::SetCardCode(string ccode)
 {
-	///TOODO: Make any needed validations (if any)
 
 	cardCode = ccode; 
 }
