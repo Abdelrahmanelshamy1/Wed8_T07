@@ -36,6 +36,8 @@ void Card_DIC::ReadCardInputs(Grid* pGrid)
 
 void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 {
+    pGrid->PrintErrorMessage("You have reached a card: <DIC, " +
+        string(extraRoll ? "Extra roll" : "Skip next roll") + ">. Click to continue ...");
     if (extraRoll)
     {
         pPlayer->SetExtraRoll(true);

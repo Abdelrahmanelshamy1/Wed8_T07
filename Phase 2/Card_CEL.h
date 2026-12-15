@@ -15,6 +15,8 @@ public:
 	
 	virtual void SaveExtras(ofstream& OutFile);
 
+	virtual bool IsValidPosition(const CellPosition& pos) const override;
+
 	virtual void Load(ifstream& Infile);
 
 	virtual ~Card_CEL();

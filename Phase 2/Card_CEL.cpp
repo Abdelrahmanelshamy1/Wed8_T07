@@ -52,9 +52,8 @@ void Card_CEL::ReadCardInputs(Grid* pGrid)
 
 void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
 {
-    pGrid->PrintErrorMessage(
-        "You have reached a CEL card. Click to continue ..."
-    );
+    pGrid->PrintErrorMessage("You have reached a card: <CEL, Destination=" +
+        to_string(destinationCell.GetCellNum()) + ">. Click to continue ...");
 
     pGrid->UpdatePlayerCell(pPlayer, destinationCell);
 }
@@ -70,4 +69,11 @@ void Card_CEL::Load(ifstream& Infile)
     int destinationNum;
     Infile >> destinationNum;
     destinationCell = CellPosition(destinationNum);
+}
+
+bool Card_CEL::IsValidPosition(const CellPosition& pos) const
+{
+    if (!Card::IsValidPosition(pos))
+        return false;
+    return pos.GetCellNum() != destinationCell.GetCellNum();
 }

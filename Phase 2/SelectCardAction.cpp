@@ -34,7 +34,13 @@ void SelectCardAction::ReadActionParameters()
 		if (pGrid->GetCardAtCell(cardPosition) != NULL)
 			return; // a cell that has a card is clicked
 
-		pGrid->PrintErrorMessage("Error: This cell has no card! Click to continue ...");
+		pOut->PrintMessage("This cell has no card. Type q to quit, or press Enter to try again:");
+		string answer = pIn->GetString(pOut);
+		if (answer == "q" || answer == "Q")
+		{
+			cardPosition = CellPosition();
+			return;
+		}
 	}
 }
 

@@ -50,6 +50,8 @@ void Card_BNS::ReadCardInputs(Grid* pGrid)
 
 void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 {
+    pGrid->PrintErrorMessage("You have reached a card: <BNS, " +
+        string(givesLives ? "Lives" : "Health") + ", " + to_string(amount) + ">. Click to continue ...");
     if (givesLives)
     {
         pPlayer->SetLives(pPlayer->GetLives() + amount);
