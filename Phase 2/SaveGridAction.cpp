@@ -44,30 +44,11 @@ void SaveGridAction::Execute()
     }
 
     Grid* pGrid = pManager->GetGrid();
-    int cardCount = 0;
 
-    for (int cellNum = 1;
-        cellNum <= NumVerticalCells * NumHorizontalCells;
-        cellNum++)
-    {
-        CellPosition pos(cellNum);
+    outFile << pGrid->CountCards() << endl;
+    pGrid->SaveAll(outFile);
 
-        if (pGrid->GetCardAtCell(pos) != NULL)
-            cardCount++;
-    }
-
-    outFile << cardCount << endl;
-
-    for (int cellNum = 1;
-        cellNum <= NumVerticalCells * NumHorizontalCells;
-        cellNum++)
-    {
-        CellPosition pos(cellNum);
-        Card* pCard = pGrid->GetCardAtCell(pos);
-
-        if (pCard != NULL)
-            pCard->Save(outFile);
-    }
+    outFile.close();
 
     outFile.close();
 

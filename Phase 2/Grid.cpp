@@ -322,6 +322,24 @@ int Grid::GetPlayersAtCell(const CellPosition& pos, Player* found[]) const{
 	return count;
 }
 
+int Grid::CountCards() const
+{
+	int count = 0;
+	for (int i = 0; i < NumVerticalCells; i++)
+		for (int j = 0; j < NumHorizontalCells; j++)
+			if (cellList[i][j]->GetCard() != NULL)
+				count++;
+	return count;
+}
+
+void Grid::SaveAll(ofstream& OutFile)
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+		for (int j = 0; j < NumHorizontalCells; j++)
+			if (cellList[i][j]->GetCard() != NULL)
+				cellList[i][j]->GetCard()->Save(OutFile);
+}
+
 Grid::~Grid()
 {
 	delete pInput;

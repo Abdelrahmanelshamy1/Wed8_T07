@@ -72,6 +72,8 @@ public:
 	Player* GetPlayerAtCell(const CellPosition& pos) const;
 	int GetPlayersAtCell(const CellPosition& pos, Player* found[]) const;
 	int CountKings() const;
+	int CountCards() const;
+	void SaveAll(ofstream& OutFile);
 	void ResetGame();
 
 	// ========= Other Getters =========
