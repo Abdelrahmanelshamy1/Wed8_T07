@@ -29,7 +29,7 @@ void InputDiceAction::Execute() {
 	}
 	Player* currPlayer = pGrid->GetCurrentPlayer();
 	if (currPlayer->ConsumeSkipNextRoll()) {
-		pGrid->GetOutput()->PrintMessage("Your next roll is skipped.");
+		pGrid->GetOutput()->PrintMessage("P" + to_string(currPlayer->GetPlayerNum()) + "'s roll is skipped (DIC card).");
 		pGrid->AdvanceCurrentPlayer();
 		return;
 	}

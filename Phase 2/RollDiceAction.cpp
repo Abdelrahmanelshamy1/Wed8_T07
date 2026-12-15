@@ -34,7 +34,7 @@ void RollDiceAction::Execute()
 	// A skip flag is consumed only when this player's next turn arrives.
 	if (currentPlayer->ConsumeSkipNextRoll())
 	{
-		pGrid->GetOutput()->PrintMessage("Your next roll is skipped.");
+		pGrid->GetOutput()->PrintMessage("P" + to_string(currentPlayer->GetPlayerNum()) + "'s roll is skipped (DIC card).");
 		pGrid->AdvanceCurrentPlayer();
 		return;
 	}
