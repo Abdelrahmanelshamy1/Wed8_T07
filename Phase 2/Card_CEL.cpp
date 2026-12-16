@@ -29,20 +29,20 @@ void Card_CEL::ReadCardInputs(Grid* pGrid)
     Output* pOutput = pGrid->GetOutput();
 
     pOutput->PrintMessage("New Card_CEL: Click destination cell");
-
+    //makes a temporary variable dest to hold the clicked cell.
     CellPosition dest;
 
     do
     {
-        dest = pInput->GetCellClicked();
+        dest = pInput->GetCellClicked(); //stores el cell clicked f dest
 
         if (!dest.IsValidCell() || dest.GetCellNum() == position.GetCellNum())
         {
             pOutput->PrintMessage(
                 "Invalid destination. Click another cell inside the grid."
-            );
+            ); 
         }
-
+        //While the click is still invalid, it goes back and waits for another one.
     } while (!dest.IsValidCell() || dest.GetCellNum() == position.GetCellNum());
 
     destinationCell = dest;
@@ -56,6 +56,8 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
         to_string(destinationCell.GetCellNum()) + ">. Click to continue ...");
 
     pGrid->UpdatePlayerCell(pPlayer, destinationCell);
+    //This moves the player to the destination and redraws them there.
+    //pPlayer is who to move, and destinationCell is where.
 }
 void Card_CEL::SaveExtras(ofstream& OutFile)
 {

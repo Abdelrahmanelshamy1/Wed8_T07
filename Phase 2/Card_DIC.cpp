@@ -9,6 +9,7 @@ Card_DIC::Card_DIC(const CellPosition& pos) : NormalCard(pos)
 {
     cardCode = "DIC";
     extraRoll = true;
+    //true means extra roll, false means skip. It starts as extra roll.
 }
 
 Card_DIC::~Card_DIC()
@@ -36,6 +37,7 @@ void Card_DIC::ReadCardInputs(Grid* pGrid)
 
 void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 {
+    //It doesn't move the player, it only changes what happens with their rolls.
     pGrid->PrintErrorMessage("You have reached a card: <DIC, " +
         string(extraRoll ? "Extra roll" : "Skip next roll") + ">. Click to continue ...");
     if (extraRoll)

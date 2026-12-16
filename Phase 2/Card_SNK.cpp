@@ -52,11 +52,13 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
         pPlayer->GetCell()->GetCellPosition();
 
     int newRow = currentPos.VCell() + rows;
+	//to calculate the new row, we add the number of rows to the current row , adding gows down because row numbers get bigger going down (row 0 fo2)
     if (newRow > NumVerticalCells - 1)
         newRow = NumVerticalCells - 1; 
-
+    //NumVerticalCells - 1 is the bottom row, so the player can't go below it. The column stays the same.
     currentPos.SetVCell(newRow);
     pGrid->UpdatePlayerCell(pPlayer, currentPos);
+    //Change the row, keep the same column, and redraw the player there.
 }
 void Card_SNK::SaveExtras(ofstream& OutFile)
 {

@@ -4,11 +4,12 @@
 #include "Input.h"
 #include "Output.h"
 
-#include <cstdlib>  // abs
+#include <cstdlib>  // abs : ignore - sign so all directions are counted 
 
 Card_NYT::Card_NYT(const CellPosition& pos) : ChessCard(pos)
 {
     cardCode = "NYT";
+    //no innput to read
 }
 
 Card_NYT::~Card_NYT()
@@ -21,12 +22,14 @@ bool Card_NYT::IsInRange(const CellPosition& pos) const
         return false;
 
     CellPosition cardPos = GetPosition();
-    int verticalDistance = abs(pos.VCell() - cardPos.VCell());
-    int horizontalDistance = abs(pos.HCell() - cardPos.HCell());
+    //how far the clicked cell is from the card
+    int verticalDistance = abs(pos.VCell() - cardPos.VCell()); //rows apart
+	int horizontalDistance = abs(pos.HCell() - cardPos.HCell()); // columns apart
 
     // A chess knight moves two cells in one direction and one cell sideways.
     return (verticalDistance == 2 && horizontalDistance == 1) ||
-        (verticalDistance == 1 && horizontalDistance == 2);
+        (verticalDistance == 1 && horizontalDistance == 2); 
+	//L shape moves are valid, all other cells are not.
 }
 
 void Card_NYT::Apply(Grid* pGrid, Player* pPlayer)
@@ -54,6 +57,7 @@ void Card_NYT::Apply(Grid* pGrid, Player* pPlayer)
     // The player who stepped on the NYT card chooses two destinations.
     // The same destination may be selected twice.
     for (int selection = 1; selection <= 2; selection++)
+        //selection dah counter, kol mara starts w empty pos and no player
     {
         CellPosition selectedPos;
         Player* selectedPlayer = NULL;
@@ -66,6 +70,7 @@ void Card_NYT::Apply(Grid* pGrid, Player* pPlayer)
 
             if (!IsInRange(selectedPos))
             {
+                //if cell chosen isnt highlited
                 pOutput->PrintMessage("Invalid cell. Click one of the highlighted knight cells.");
                 continue;
             }
@@ -76,15 +81,17 @@ void Card_NYT::Apply(Grid* pGrid, Player* pPlayer)
             // If nobody is in the range, an empty cell is allowed by the card rules.
             if (playerExistsInRange && selectedPlayer == NULL)
             {
+                //If someone is in range but you clicked an empty cell, you must click again.
                 pOutput->PrintMessage("Choose a highlighted cell containing a player.");
                 continue;
             }
 
             break;
         }
-
+       
         if (selectedPlayer != NULL)
         {
+            // only if there is a player
             int choice = 0;
             while (choice != 1 && choice != 2)
             {

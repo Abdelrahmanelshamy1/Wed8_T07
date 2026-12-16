@@ -5,6 +5,8 @@ Card_CRD::Card_CRD(const CellPosition& pos) : NormalCard(pos) // set the cell po
 {
 	cardCode = "CRD"; // set the inherited cardCode data member
 	goNext = true;
+	//goNext is a bool: true means the next card, false means the previous one.
+	// It starts as next.
 }
 
 Card* Card_CRD::CloneTo(const CellPosition& newPosition) const
@@ -46,6 +48,8 @@ void Card_CRD::Apply(Grid* pGrid, Player* pPlayer)
 	Card* pTarget;
 	if (goNext)
 		pTarget = pGrid->GetNextCard(currentPos);
+	//asks the grid for the nearest card ahead or behind. 
+	//pTarget points to that card.
 	else
 		pTarget = pGrid->GetPreviousCard(currentPos);
 

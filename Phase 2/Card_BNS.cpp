@@ -33,14 +33,14 @@ void Card_BNS::ReadCardInputs(Grid* pGrid)
 
     givesLives = (choice == "L" || choice == "l");
 
-    int maximum = givesLives ? 3 : 100;
+    int maximum = givesLives ? 3 : 100; //lives 3 , health 100
     while (true)
     {
         pOutput->PrintMessage(givesLives ?
             "BNS: Enter bonus lives (0 to 3):" :
             "BNS: Enter bonus health (0 to 100):");
         amount = pInput->GetInteger(pOutput);
-        if (amount >= 0 && amount <= maximum)
+        if (amount >= 0 && amount <= maximum) //num lazem men 0 ll max
             break;
         pOutput->PrintMessage("Invalid amount. Enter a value within the allowed range.");
     }
@@ -54,16 +54,20 @@ void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
         string(givesLives ? "Lives" : "Health") + ", " + to_string(amount) + ">. Click to continue ...");
     if (givesLives)
     {
+        // zawed el amount aala el lives betaat el player 
         pPlayer->SetLives(pPlayer->GetLives() + amount);
         pGrid->GetOutput()->PrintMessage("BNS: Bonus lives applied (maximum 3). Click to continue.");
     }
     else
     {
+		//hayzawed el amount aala el health betaat el player
         pPlayer->SetHealth(pPlayer->GetHealth() + amount);
         pGrid->GetOutput()->PrintMessage("BNS: Bonus health applied (maximum 100). Click to continue.");
     }
 
     int x, y;
+	// Wait for a click to continue
+    //code ignores aslan x w y and clears msg
     pGrid->GetInput()->GetPointClicked(x, y);
     pGrid->GetOutput()->ClearStatusBar();
 }
