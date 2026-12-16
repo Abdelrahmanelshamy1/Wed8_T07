@@ -11,7 +11,7 @@ Card* Card_LDR::CloneTo(const CellPosition& newPosition) const
 {
 	Card_LDR* copy = new Card_LDR(*this); //creates a copy of the current card 
 	copy->position = newPosition; //moves the copy to the new cell. The original stays where it is.
-	//copy gets new id aashan el copy constructor adss1 ll next ID
+	//copy gets new id aashan el copy constructor ads1 ll next ID
 	return copy;
 }
 
